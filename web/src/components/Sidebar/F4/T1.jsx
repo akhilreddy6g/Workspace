@@ -63,7 +63,6 @@ export default function T1() {
         "Total Activities: " + lowPriority + ", \n Total Time: " + minutesToHours(lowPriorityTime)
     ];
     
-    const actTime = [maxhighPriorityTime, maxmidPriorityTime, maxlowPriorityTime];
     const totalTime = highPriorityTime + midPriorityTime + lowPriorityTime;
     const actTimePercent = [
         (highPriorityTime / totalTime) * 100,
@@ -91,7 +90,7 @@ export default function T1() {
         labels: ['High Priority (1-2)', 'Mid Priority (3-6)', 'Low Priority (7-10)'],
         datasets: [{
             label: 'Activities',
-            data: actTime,
+            data: [highPriorityTime, midPriorityTime, lowPriorityTime],
             backgroundColor: actColors,
             borderWidth: 4,
         }]
@@ -99,17 +98,18 @@ export default function T1() {
 
     const options = {
         responsive: true,
+        maintainAspectRatio: false,
         cutout: "0%",
         plugins: {
             legend: {
                 display: true,
-                position: 'right',
+                position: 'bottom',
                 labels: {
                     generateLabels: function () {
                         const labels = [
-                            { text: 'High', fillStyle: themeColor('--chart-high', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-high', state.darkMode) },
-                            { text: 'Mid', fillStyle: themeColor('--chart-mid', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-mid', state.darkMode) },
-                            { text: 'Low', fillStyle: themeColor('--chart-low', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-low', state.darkMode) }
+                            { text: 'High (priority 1–2)', fillStyle: themeColor('--chart-high', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-high', state.darkMode) },
+                            { text: 'Mid (priority 3–6)', fillStyle: themeColor('--chart-mid', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-mid', state.darkMode) },
+                            { text: 'Low (priority 7–10)', fillStyle: themeColor('--chart-low', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-low', state.darkMode) }
                         ];
                         return labels;
                     },
@@ -159,15 +159,25 @@ export default function T1() {
     }
 
     return (state.trend == "0" && (actData.length > 0 ? (
-        <div className='tnpT1'>
-            <Doughnut
-                data={data}
-                options={options}
-            />
+        <div className='trendsBody'>
+            <section className='trendCard'>
+                <div className='trendCardHeader'>
+                    <div>
+                        <h2 className='trendCardTitle'>Time scheduled by priority</h2>
+                        <p className='trendCardCaption'>Share of today's scheduled time. High is priority 1–2, Mid is 3–6, Low is 7–10. Hover a slice for counts.</p>
+                    </div>
+                </div>
+                <div className='trendChart trendChartPie'>
+                    <Doughnut
+                        data={data}
+                        options={options}
+                    />
+                </div>
+            </section>
         </div>
         ) : ( <>
-            <div className="scheduleDisclaimer" style={{top:"185px"}}>
-                <p className="scheduleContext">Schedule activities regularly to view this trend</p>
+            <div className='trendsBody'>
+                <p className="trendEmpty">Schedule activities regularly to view this trend.</p>
             </div>
         </> ))
     );

@@ -67,6 +67,13 @@
   --chart-low: #2e7d5b;
   --chart-1: #1f5c4d;
   --chart-2: #c9a25e;
+  /* Scrollbars */
+  --scrollbar-thumb: #c9c0af;
+  --scrollbar-thumb-hover: #a99f8c;
+  /* Toasts */
+  --toast-error-bg: #b04a3e;
+  --toast-success-bg: #2e7d5b;
+  color-scheme: light;
 }
 
 :root:has(.mainBackground1),
@@ -126,4 +133,42 @@
   --chart-low: #47a97f;
   --chart-1: #3f9a80;
   --chart-2: #d4b47a;
+  /* Scrollbars */
+  --scrollbar-thumb: #33443d;
+  --scrollbar-thumb-hover: #4a5f56;
+  /* Toasts */
+  --toast-error-bg: #9c4a40;
+  --toast-success-bg: #256b4c;
+  color-scheme: dark;
+}
+
+/* Themed scrollbars: thin, follow light/dark mode instead of the browser's bright default.
+ * Chrome/Safari/Edge use the ::-webkit-scrollbar rules (which keep the existing hide-until-hover boxes working);
+ * Firefox, which has no ::-webkit-scrollbar, uses scrollbar-color. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
 }

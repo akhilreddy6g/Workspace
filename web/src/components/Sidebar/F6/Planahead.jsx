@@ -80,5 +80,6 @@ export default function Planahead(){
         <div className="currentActivities">
         <button className="addCurrentActivityButton" onClick={()=>{takeAction({type:"changeAddUpcActState", payload:true})}}><p  className="upcDate"> Add Activities on <span >{state.actDate.toLocaleDateString('en-US', options)}</span></p></button> </div>
         {state.addUpcActState && <Addactivitybar></Addactivitybar>}
-    </div> {data && data.length>0 && <div className={`activityContainer ${state.editUpcActivity && "activityContainer3"}`} style={{top: "225px"}} id="actContainer">{data.map(activityMapping)}</div>}</>)
+    </div> {data && data.length>0 ? <div className={`activityContainer ${state.editUpcActivity && "activityContainer3"}`} style={{marginTop: "225px", height: "calc(93vh - 237px)"}} id="actContainer">{data.map(activityMapping)}</div>
+    : <div className="activityContainer" style={{marginTop: "225px", height: "calc(93vh - 237px)"}}><p className="tableEmpty">Nothing planned for {state.actDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} yet. Use the button below to add an activity.</p></div>}</>)
 };

@@ -45,7 +45,7 @@ textarea:disabled,
     display: flex;
     flex-direction: row;
     font-family: Cambria, Cochin, Georgia, Times New Roman, serif;
-    overflow: scroll;
+    overflow: auto;
   }
   
 .appTitleContainer {
@@ -355,7 +355,8 @@ textarea:disabled,
 .background{
     width: 200px;
     height: 100vh;
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     background-color: var(--surface-2);
     position: fixed;
     z-index: 1;
@@ -845,7 +846,9 @@ textarea:disabled,
 .activityDescription{
     width: 150px;
     height: 150px;
-    overflow: scroll;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
     text-align: start;
     border-radius: 10px;
     margin-top: 10px;
@@ -936,7 +939,7 @@ textarea:disabled,
     flex-direction: column;
     justify-content: start;
     align-items: start;
-    overflow: scroll;
+    overflow: auto;
 }
 
 .viewContent::-webkit-scrollbar {
@@ -1136,7 +1139,7 @@ textarea:disabled,
         height: 15px !important;
         width: 60px !important;
         font-size: 10px !important;
-        overflow: scroll !important;
+        overflow: auto !important;
     }
 
     .submitActivity{
@@ -1217,7 +1220,7 @@ textarea:disabled,
         height: 12px !important;
         width: 40px !important;
         font-size: 10px !important;
-        overflow: scroll;
+        overflow: auto;
     }
 
     .submitActivity{
@@ -1367,7 +1370,7 @@ input[type=radio] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    overflow: scroll;
+    overflow: auto;
 }
 
 .activityContainer{
@@ -1383,7 +1386,7 @@ input[type=radio] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    overflow: scroll;
+    overflow: auto;
 }
 
 .activityContainer3{
@@ -1740,7 +1743,7 @@ input[type=radio] {
     width: 85vw;
     gap: 10px;
     transition: 150ms linear;
-    overflow: scroll;
+    overflow: auto;
     flex-wrap: wrap;
 }
 
@@ -1784,7 +1787,7 @@ input[type=radio] {
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    overflow: scroll;
+    overflow: auto;
 }
 
 .t3FilterContainer{
@@ -1831,7 +1834,7 @@ table, th, td {
     flex-direction: row;
     gap: 5px;
     width: 350px;
-    overflow: scroll;
+    overflow: auto;
     padding-right: 20px;
 }
 
@@ -1842,6 +1845,12 @@ table, th, td {
 .specialTab2{
     background-image: var(--accent-gradient);
     color: var(--on-strong);
+}
+
+.specialTab2 .defaultDI,
+.specialTab2 .defaultD,
+.specialTab2 .streakActNum{
+    color: var(--on-strong) !important;
 }
 
 .defaultSTM{
@@ -1870,7 +1879,9 @@ table, th, td {
 .defaultD{
     width:100px;
     padding-right:20px; 
-    overflow: scroll;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     height: 20px;
 }
 
@@ -1893,7 +1904,7 @@ table, th, td {
 .defaultAE{
     padding-Left:10px;
     width:300px;
-    overflow:scroll;
+    overflow: auto;
 }
 
 .streakContainer-1{
@@ -1902,7 +1913,7 @@ table, th, td {
     width: 35vw;
     max-height: 220px;
     height: fit-content;
-    overflow: scroll;
+    overflow: auto;
     min-width: 450px;
 }
 
@@ -1947,9 +1958,9 @@ table, th, td {
     flex-direction: column;
     width: 30vw;
     max-height: 220px;
-    overflow: scroll;
+    overflow: auto;
     height: fit-content;
-    overflow: scroll;
+    overflow: auto;
     min-width: 450px;
 }
 
@@ -2090,7 +2101,7 @@ table, th, td {
     padding-bottom: 10px;
     transition: 150ms linear;
     font-size: 20px;
-    overflow: scroll;
+    overflow: auto;
     justify-content: center;
     flex-wrap: wrap;
 }
@@ -2111,7 +2122,7 @@ table, th, td {
     align-items: center;
     font-size: 18px;
     font-weight: bold;
-    overflow: scroll;
+    overflow: auto;
     color: var(--text);
 }
 
@@ -2314,7 +2325,7 @@ table, th, td {
     flex-direction: column;
     height: 60px;
     width: 225px;
-    overflow: scroll;
+    overflow: auto;
     gap: 2px;
 }  
 
@@ -2385,7 +2396,7 @@ table, th, td {
     width: 225px;
     height: 60px;
     justify-content: center;
-    overflow: scroll;
+    overflow: auto;
     gap: 2px;
   }  
 
@@ -2429,7 +2440,7 @@ table, th, td {
     height: 80vh;
     width: 100vw;
     gap: 40px;
-    overflow: scroll;
+    overflow: auto;
     justify-content: center;
     align-items: center;
     padding-top: 20px;
@@ -2562,7 +2573,8 @@ table, th, td {
 #root{
     position: relative;
     z-index: -1;
-    overflow: scroll;
+    overflow: auto;
+    overflow-x: hidden;
     color: var(--text);
 }
 
@@ -3007,3 +3019,296 @@ div.csButtons{
 }
 
 /* Forms End */
+
+/* ===== Review fixes: toasts, interaction states, Trends layout, tables ===== */
+
+/* Toasts: errors red, successes green, everything else keeps the mustard default */
+.failedAction.toast-error{
+    background-color: var(--toast-error-bg);
+    border-color: var(--toast-error-bg);
+    color: var(--on-strong);
+}
+
+.failedAction.toast-success{
+    background-color: var(--toast-success-bg);
+    border-color: var(--toast-success-bg);
+    color: var(--on-strong);
+}
+
+.failedAction{
+    box-shadow: var(--shadow-lg);
+    padding: 6px 20px;
+}
+
+/* Buttons: visible hover, clearly disabled */
+.csButtons{
+    cursor: pointer;
+    transition: filter 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.csButtons:hover:not(:disabled){
+    filter: brightness(1.1);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.csButtons:disabled{
+    opacity: 0.4;
+    filter: saturate(0.4);
+    box-shadow: none;
+    transform: none;
+}
+
+#editButton, #deleteButton, #addButton{
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+#editButton:hover, #deleteButton:hover, #addButton:hover{
+    transform: scale(1.15);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+#editButton:focus-visible, #deleteButton:focus-visible, #addButton:focus-visible{
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.addCurrentActivityButton{
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.addCurrentActivityButton:hover{
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: var(--shadow);
+}
+
+.weekTabs{
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.weekTabs:hover:not(.specialTab){
+    background-color: var(--hover);
+    border-color: var(--border-strong);
+}
+
+/* Tables: centered rows, row hover, quieter headers */
+.soloActivityBar{
+    align-items: center;
+    min-height: 34px;
+}
+
+.soloActivityBar:hover{
+    background-color: var(--hover);
+}
+
+.dailyActivity, .missedActivity{
+    align-items: center;
+    min-height: 40px;
+    color: var(--text-muted);
+    font-size: 17px;
+    letter-spacing: 0.02em;
+}
+
+.missedActivityDate{
+    min-height: 30px;
+}
+
+.missedActivityDateText{
+    margin: 0;
+    padding: 3px 12px;
+    color: var(--on-strong);
+    letter-spacing: normal;
+}
+
+.tableEmpty{
+    box-sizing: border-box;
+    width: 80vw;
+    margin: 8px 0 0;
+    padding: 18px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.pageCaption{
+    width: 80vw;
+    margin: 0;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Trends: one scrollable body under the tabs, each chart in a card */
+.trendsBody{
+    position: fixed;
+    top: 198px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px 32px;
+}
+
+.trendCard{
+    width: min(1100px, 94vw);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.trendCardHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.trendCardTitle{
+    margin: 0;
+    font-family: Cambria, Cochin, Georgia, 'Times New Roman', serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.trendCardCaption{
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 70ch;
+}
+
+.trendSelect{
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.trendChart{
+    position: relative;
+    width: 100%;
+    height: 360px;
+}
+
+.trendChartPie{
+    height: 400px;
+}
+
+.trendEmpty{
+    width: min(1100px, 94vw);
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.trendCard .tnpT3{
+    width: 100%;
+    max-height: none;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.trendCard .streakContainer-1,
+.trendCard .streakContainer-2{
+    flex: 1 1 360px;
+    width: auto;
+    min-width: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.trendCard .streakStats{
+    width: 100%;
+}
+
+.trendCard .streakHint{
+    text-align: center;
+    max-width: none;
+}
+
+.trendCard .t3barChart{
+    width: 100%;
+}
+
+/* Small boxes: long text ends in "..." and the full text shows in a tooltip (title attribute) */
+.weekTabs .paTab{
+    max-width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* Trends tabs: same box as the Plan Ahead date cards, label centered */
+.trends .weekTabs{
+    justify-content: center;
+}
+
+.trends .weekTabs .paTab{
+    margin: 0;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* Lists scroll inside their own area and stop above the bottom "Add" button,
+   so the page itself doesn't get a stray scrollbar */
+.dailyActivityContainer,
+.activityContainer{
+    top: 0;
+    margin-top: 133px;
+    height: calc(93vh - 145px);
+}
+
+.maMainFrame{
+    top: 0;
+    margin-top: 65px;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 24px;
+    box-sizing: border-box;
+}
+
+/* Keep list rows lined up with their fixed header: reserve the scrollbar's space on both sides,
+   so rows don't shift left when a long list shows a scrollbar */
+.dailyActivityContainer,
+.activityContainer{
+    scrollbar-gutter: stable both-edges;
+}
+
+/* Plan Ahead's header sits inside .planAhead (padded, wrapping flex row), which pushed it right of the rows.
+   Pin it to the same left edge the rows use: 8px body margin + 10vw side space - 1px border. */
+/* Center the fixed table headers on the screen (Daily Activities, Plan Ahead) */
+.dailyActivity{
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+}

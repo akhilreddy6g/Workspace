@@ -8,7 +8,7 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
 export default function T2() {
     const [statData, changeData] = useState([]);
-    const { state } = useContext(featuresTabHook);
+    const { state, takeAction } = useContext(featuresTabHook);
     const [filter, changeFilter] = useState(7);
     const [loading, setLoading] = useState(true); 
 
@@ -22,9 +22,7 @@ export default function T2() {
     const options = {
         plugins: {
             title: {
-                display: true,
-                text: 'Skipped Activities vs Completed Activities',
-                color:themeColor('--text', state.darkMode)
+                display: false,
             },
             legend: {
                 display: true,
@@ -38,6 +36,7 @@ export default function T2() {
             }
         },
         responsive: true,
+        maintainAspectRatio: false,
         scales: {
             x: {
                 title: {
@@ -86,7 +85,8 @@ export default function T2() {
             const mail = state.emailId || sessionMail;
             const response = await apiUrl.get(`/user-statistics/${mail}?days=${days}`);
             if (response.data.length > 0) {
-                changeData(response.data);
+                // Oldest date first, so the chart reads left to right.
+                changeData([...response.data].sort((a, b) => new Date(a.date) - new Date(b.date)));
             }
         } catch (error) {
             alertMessage("Error while fetching statistics");
@@ -96,7 +96,7 @@ export default function T2() {
     }
 
     const chartData = {
-        labels: statData.map(item => item.date.split('T')[0]),
+        labels: statData.map(item => new Date(item.date.split('T')[0] + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })),
         datasets: [
             {
                 label: 'Skipped',
@@ -127,10 +127,14 @@ export default function T2() {
 
     return (
         state.trend === "1" && (statData.length > 0 ? (
-            <> 
-                <div className='t2filterFrame'>
-                    <div className='t2FilterContainer'>
-                        <select name="t2Filter" value={filter} id="t2FilterIpBox" onChange={(e) => {
+            <div className='trendsBody'>
+                <section className='trendCard'>
+                    <div className='trendCardHeader'>
+                        <div>
+                            <h2 className='trendCardTitle'>Skipped vs completed</h2>
+                            <p className='trendCardCaption'>How many activities you skipped and completed each day.</p>
+                        </div>
+                        <select className='trendSelect' name="t2Filter" value={filter} id="t2FilterIpBox" aria-label="Date range" onChange={(e) => {
                             const value = e.target.value;
                             changeFilter(value);
                         }}>
@@ -142,14 +146,14 @@ export default function T2() {
                             <option value="Max">Max</option>
                         </select>
                     </div>
-                </div>
-                <div className='tnpT1' style={{color: 'var(--text)'}}>
-                    <Bar data={chartData} options={options} />
-                </div>
-            </>
+                    <div className='trendChart'>
+                        <Bar data={chartData} options={options} />
+                    </div>
+                </section>
+            </div>
             ) : ( <>
-                    <div className="scheduleDisclaimer" style={{top:"185px"}}>
-                        <p className="scheduleContext">Schedule activities regularly to view this trend</p>
+                    <div className='trendsBody'>
+                        <p className="trendEmpty">Schedule activities regularly to view this trend.</p>
                     </div>
             </> ))
     );

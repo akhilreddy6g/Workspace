@@ -67,6 +67,7 @@ export default function Missedactivitysetup(){
                 <div className="maMainContainer">
                     {state.editMissedActivity && <div className="overLay1"></div>}
             </div>
+                    {dates.length > 0 && <p className="pageCaption">Activities from past days that weren't completed or skipped. Use + to add one back to today's schedule.</p>}
                     {dates.length > 0 ? dates.map(mapping) : (
                         <div className="scheduleDisclaimer">
                             <p className="scheduleContext">Great Work! You're all caught up!</p>

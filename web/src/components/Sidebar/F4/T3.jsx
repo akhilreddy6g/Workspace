@@ -131,7 +131,7 @@ export default function T3() {
         return (
             <div key={"dateTab" + element.date} className={`dateTab${element.date} ${element.activities.includes(activity) && "specialTab2"} defaultDT`} style={{border: '0.1px solid var(--border-strong)'}}>
                 <div key={"dindex" + index} className={`dindex-${index} defaultDI`} style={{color: 'var(--text)'}}>{index + 1} </div>
-                <div key={"date"+ element.date} className={`date-${element.date} defaultD`} style={{color: 'var(--text)'}}>{element.date}</div>
+                <div key={"date"+ element.date} className={`date-${element.date} defaultD`} style={{color: 'var(--text)'}} title={element.date}>{element.date}</div>
                 <div key={"streakOn" + element.date} className={`streakOn-${element.date} streakActNum`} style={{color: 'var(--text)'}}>{element.activities.map(streakTabMapping)}</div>
             </div>
         );
@@ -140,7 +140,7 @@ export default function T3() {
     function activitiesMapping(element, index){
         return (<div key={"streakTab" + index} className={`streakTab-${index} ${index+1==activity && "specialTab1"} defaultST`} onClick={()=>{changeNo(index+1)}} style={{border: '0.1px solid var(--border-strong)'}}>
         <div key={'aindex' + index} className={`aindex-${index} defaultAI`} style={{color: 'var(--text)'}}>{index+1}</div>
-        <div key={'activityElement' + index} className={`activityElement-${index} defaultAE`} style={{color: 'var(--text)'}}>{element.activity_name}</div>
+        <div key={'activityElement' + index} className={`activityElement-${index} defaultAE`} style={{color: 'var(--text)'}} title={element.activity_name}>{element.activity_name}</div>
         </div>)
     }
 
@@ -157,11 +157,14 @@ export default function T3() {
     return (
         state.trend === "2" && (actData && actData.length > 0 ? (
                 <>
-                <div className='t3Frame'>
-                    <div className='t3filterFrame'>
-                        <div className='t3FilterContainer'>
-                             <p style={{color: 'var(--text)', margin:0}}>Select Daily Streak for : </p> 
-                            <select name="t3Filter" value={filter} id="t3FilterIpBox" onChange={(e) => {
+                <div className='trendsBody'>
+                    <section className='trendCard'>
+                    <div className='trendCardHeader'>
+                        <div>
+                            <h2 className='trendCardTitle'>Daily activity streaks</h2>
+                            <p className='trendCardCaption'>Each date lists the daily activities you completed, by their number on the right. Pick an activity to highlight its days and see its streak.</p>
+                        </div>
+                            <select className='trendSelect' name="t3Filter" value={filter} id="t3FilterIpBox" aria-label="Date range" onChange={(e) => {
                                 const value = e.target.value;
                                 changeFilter(value);
                             }}>
@@ -172,9 +175,8 @@ export default function T3() {
                                 <option value={365}>Last year</option>
                                 <option value="Max">Max</option>
                             </select>
-                        </div>
                     </div>
-                    <div className='tnpT3' style={{border: '0.1 px solid var(--border)'}}>
+                    <div className='tnpT3'>
                         <div className='streakContainer-1'>
                             <div className='headingContainerInitial'>
                                 <div className='headingElement-1'>S.No</div>
@@ -191,12 +193,21 @@ export default function T3() {
                             {actData!=null && actData.length>0 && actData.map(activitiesMapping)}
                         </div>
                     </div>
+                    {activity==null && <p className='trendCardCaption streakHint'>Select an activity to see its current and max streak.</p>}
                     { activity!=null &&
                         <div className='streakStats' style={{color: 'var(--text)'}}>
                             <p className='streakElements' style={{border: '0.1px solid var(--border)', backgroundColor: actStreaks[actData[activity-1].activity_name].currentStreak>0 && 'var(--success)'}}> Current Streak : {actStreaks!=null && actData!=null && activity!= null && actStreaks[actData[activity-1].activity_name].currentStreak} </p>
                             <p className='streakElements' style={{border: '0.1px solid var(--border)'}}> Max Streak : {actStreaks!=null && actData!=null && activity!= null && actStreaks[actData[activity-1].activity_name].maxStreak} </p>
                         </div>
                     }
+                    </section>
+                    <section className='trendCard'>
+                    <div className='trendCardHeader'>
+                        <div>
+                            <h2 className='trendCardTitle'>Max vs current streak</h2>
+                            <p className='trendCardCaption'>Longest run of consecutive days, and the run you're on now.</p>
+                        </div>
+                    </div>
                     <div
                         className='t3barChart'
                         >
@@ -234,15 +245,15 @@ export default function T3() {
                                 }
                             ]}
                             slotProps={{ legend: { labelStyle: { fill: themeColor('--text', state.darkMode) } } }}
-                            width={1000}
                             height={300}
                         />
                     </div>
+                    </section>
                 </div>
             </>
             ) : ( <>
-                    <div className="scheduleDisclaimer" style={{top:"185px"}}>
-                        <p className="scheduleContext">Schedule daily activities regularly to view this trend</p>
+                    <div className='trendsBody'>
+                        <p className="trendEmpty">Schedule daily activities regularly to view this trend.</p>
                     </div>
             </> ))
     );

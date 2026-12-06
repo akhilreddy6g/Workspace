@@ -371,7 +371,7 @@ export default function Activityframe(props) {
           <div className={`activityTitle  ${state.darkMode? "activityFrameDark" : "activityFrameNormal"}`} style={{borderTop:"0"}}>{(props.flag? state.csActivityIndex : state.qsActivityIndex)+1}. {props.activity}</div>
           <div className="csButtonsFrame">
             <div className="viewContent" style={{display:error && "flex", justifyContent:error && "center", alignItems:error && "center" || notesFlag && "center", border: notesFlag && editStatus ? "1px solid var(--warning)" : '1px solid var(--border)', boxShadow: notesFlag && editStatus && "0 0 3px var(--warning)", borderRadius:"10px"}}>
-              {notesFlag && <p contentEditable={editStatus? true : false} style={{width:"100%", height:"100%", overflow:"scroll", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif", color:'var(--text)', textAlign:"justify", padding:"10px", outline: "none"}} onInput={handleNotesChange}>{savedNotes !== undefined ? savedNotes : props.writtenNotes}</p>}
+              {notesFlag && <p contentEditable={editStatus? true : false} style={{width:"100%", height:"100%", overflowY:"auto", overflowWrap:"anywhere", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif", color:'var(--text)', textAlign:"justify", padding:"10px", outline: "none"}} onInput={handleNotesChange}>{savedNotes !== undefined ? savedNotes : props.writtenNotes}</p>}
               {notesFlag && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"} noteseditButton`} style={{backgroundColor: editStatus? 'var(--success)' :  'var(--warning)', width:"98%", marginBottom:"10px"}} onClick={handleNotesEdit}>{editStatus? "Save" : (savedNotes !== undefined ? savedNotes : props.writtenNotes) || notesContent ? "Edit" : "Write"}</button>}
             {error && <p style={{ color: 'var(--danger-muted)', fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif" }}>{error}</p>}
             {preview && file && (
@@ -401,7 +401,7 @@ export default function Activityframe(props) {
                         />
                     )}
                     {file.type === "text/plain" && (
-                        <div style={{ width: "67vw", height: "100vh", overflowY: "scroll", border: "1px solid var(--border-strong)", padding: "10px" }}>
+                        <div style={{ width: "67vw", height: "100vh", overflowY: "auto", border: "1px solid var(--border-strong)", padding: "10px" }}>
                             <p>Text File Content:</p>
                             <pre>{previewContent}</pre>
                         </div>

@@ -19,7 +19,7 @@ export default function Weektabs(props) {
     };
     return (
         <div className={`weekTabs ${selectInitial()}`} ref={weekTabRef} onClick={handleClick}>
-            <p className="paTab Date">{props.date}</p>
+            <p className="paTab Date" title={props.date}>{props.date}</p>
             <p className="paTab Day">{props.day}</p>
         </div>
     );
