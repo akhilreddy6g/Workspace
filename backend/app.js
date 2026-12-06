@@ -6,8 +6,19 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import cookieParser from "cookie-parser";
 import { config } from "dotenv";
+import { fileURLToPath } from "url";
+import path from "path";
 
-config();
+// Load env vars from backend/.env, falling back to the repo-root .env (the one
+// docker-compose uses), regardless of which directory the server is started from.
+const backendDir = path.dirname(fileURLToPath(import.meta.url));
+config({ path: [path.join(backendDir, ".env"), path.join(backendDir, "..", ".env")] });
+
+const missingEnv = ["ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET"].filter((name) => !process.env[name]);
+if (missingEnv.length) {
+    console.error(`Missing required env var(s): ${missingEnv.join(", ")}. Copy .env.example to .env at the repo root and fill them in.`);
+    process.exit(1);
+}
 
 const app = express();
 const JWT_SECRET = process.env.ACCESS_TOKEN_SECRET ;

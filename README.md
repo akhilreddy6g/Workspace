@@ -25,7 +25,14 @@ npm install
 Download and install <a href="https://www.pgadmin.org/download/">pgadmin</a>, a powerful tool to manage your PostgreSQL database. 
 Execute the SQL commands provided in <a href="queries.sql">queries.sql</a>, to set up the required tables and schema.
 
-#### 5. Run the Application
+#### 5. Set Up Environment Variables
+Copy the example env file at the repo root and fill in the values. `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` are required (any long random strings work locally, e.g. the output of `openssl rand -hex 32`), and the `DB_*` values must match your local PostgreSQL.
+```
+cp .env.example .env
+```
+The backend reads `backend/.env` if it exists, otherwise the repo-root `.env`, so it works whether you start it from the repo root, from `backend/`, or with docker compose.
+
+#### 6. Run the Application
 Start the server and client simultaneously using the following command:
 ```
 npm start
