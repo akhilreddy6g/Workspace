@@ -10,6 +10,7 @@ export default function Activityframe(props) {
   const [notesFlag, changeFlag] = useState(false);
   const [notesContent, setNotesContent] = useState('');
   const [editStatus, changeEditStatus] = useState(false);
+  const [savedNotes, setSavedNotes] = useState(undefined);
   const intervalRef = useRef(null);
   const skipRef = useRef(null);
   const completeRef = useRef(null);
@@ -295,13 +296,27 @@ export default function Activityframe(props) {
     changeFlag(false);
   }
 
-  function setNotesMode(){
+  // Notes button toggles between the notes area and the file viewer.
+  async function setNotesMode(){
     if(!notesFlag){
       changeFlag(true);
         if(error || preview){
         setError(null);
         setFile(null);
         setPreview(null);} 
+    } else {
+      // Save anything still being edited before leaving notes.
+      if(editStatus){
+        await handleNotesEdit();
+      }
+      changeFlag(false);
+      if(previewRef.current){
+        setPreview(previewRef.current);
+        setFile(fileRef.current);
+        setError(null);
+      } else {
+        setError("Nothing to view. Upload files to view.");
+      }
     }
   }
 
@@ -320,6 +335,7 @@ export default function Activityframe(props) {
       const mail = state.emailId? state.emailId : sessionMail
       try {
         await apiUrl.post(`/update-notes/${mail}`, {data})
+        setSavedNotes(data.actNotes);
       } catch (error) {
         //Request not processed
       }
@@ -343,6 +359,11 @@ export default function Activityframe(props) {
     } else {
       getFileFromIndexedDB(props.id, setPreview, setFile, setError);
     };
+    // Moving to another activity starts back on its file viewer.
+    changeFlag(false);
+    changeEditStatus(false);
+    setSavedNotes(undefined);
+    setNotesContent('');
   }, [props.id]);
 
   return (<> 
@@ -350,8 +371,8 @@ export default function Activityframe(props) {
           <div className={`activityTitle  ${state.darkMode? "activityFrameDark" : "activityFrameNormal"}`} style={{borderTop:"0"}}>{(props.flag? state.csActivityIndex : state.qsActivityIndex)+1}. {props.activity}</div>
           <div className="csButtonsFrame">
             <div className="viewContent" style={{display:error && "flex", justifyContent:error && "center", alignItems:error && "center" || notesFlag && "center", border: notesFlag && editStatus ? "1px solid var(--warning)" : '1px solid var(--border)', boxShadow: notesFlag && editStatus && "0 0 3px var(--warning)", borderRadius:"10px"}}>
-              {notesFlag && <p contentEditable={editStatus? true : false} style={{width:"100%", height:"100%", overflow:"scroll", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif", color:'var(--text)', textAlign:"justify", padding:"10px", outline: "none"}} onInput={handleNotesChange}>{props.writtenNotes}</p>}
-              {notesFlag && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"} noteseditButton`} style={{backgroundColor: editStatus? 'var(--success)' :  'var(--warning)', width:"98%", marginBottom:"10px"}} onClick={handleNotesEdit}>{editStatus? "Save" : props.writtenNotes || notesContent ? "Edit" : "Write"}</button>}
+              {notesFlag && <p contentEditable={editStatus? true : false} style={{width:"100%", height:"100%", overflow:"scroll", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif", color:'var(--text)', textAlign:"justify", padding:"10px", outline: "none"}} onInput={handleNotesChange}>{savedNotes !== undefined ? savedNotes : props.writtenNotes}</p>}
+              {notesFlag && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"} noteseditButton`} style={{backgroundColor: editStatus? 'var(--success)' :  'var(--warning)', width:"98%", marginBottom:"10px"}} onClick={handleNotesEdit}>{editStatus? "Save" : (savedNotes !== undefined ? savedNotes : props.writtenNotes) || notesContent ? "Edit" : "Write"}</button>}
             {error && <p style={{ color: 'var(--danger-muted)', fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif" }}>{error}</p>}
             {preview && file && (
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
@@ -404,7 +425,7 @@ export default function Activityframe(props) {
               Complete
             </button>
             <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:'var(--warning)'}} onClick={(event)=>{deleteActivity(event, props.id, props.type)}}>Delete</button>
-            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:'var(--warning)'}} onClick={()=>{setNotesMode()}}>Notes</button>
+            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:'var(--warning)'}} onClick={()=>{setNotesMode()}} title={notesFlag ? "Back to the file viewer" : "Show notes"}>{notesFlag ? "Hide Notes" : "Notes"}</button>
             <div className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`}>
               {(!notesFlag || preview || !previewRef.current) && <label htmlFor="file-upload" 
                 className={`csButtons ${state.darkMode ? "soloActivityBarDark" : "soloActivityBarNormal"}`} 

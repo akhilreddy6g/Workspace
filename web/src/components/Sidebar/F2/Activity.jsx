@@ -54,6 +54,8 @@ export default function Activity(props) {
     submitLabel="Save changes"
     submittingLabel="Saving..."
     initialValues={{ name: props.activity, notes: props.description, startTime: props.startTime, endTime: props.endTime, priority: props.priority }}
+    existingActivities={state.activityData}
+    editingId={props.id}
     onSubmit={submitEdit}
     onClose={() => setEditing(false)}
   />;

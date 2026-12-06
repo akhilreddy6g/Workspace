@@ -41,6 +41,7 @@ export default function Addactivitybar(){
     return <Activityform
         title="Plan an activity"
         subtitle={`For ${state.actDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`}
+        existingActivities={state.upcomActivityData}
         onSubmit={submitAddActivity}
         onClose={() => takeAction({type:"changeAddUpcActState", payload:false})}
     />;

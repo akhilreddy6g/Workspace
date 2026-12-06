@@ -1,10 +1,28 @@
-import {useContext} from "react";
+import {useContext, useEffect, useState} from "react";
 import featuresTabHook from "../../Noncomponents";
 import { isValidSessionStartTime } from "../../Noncomponents";
 import { apiUrl } from "../../Noncomponents";
 
 export default function Quicksessionsetup(){
     const {state, takeAction} = useContext(featuresTabHook);
+
+    // A session can only be recovered when the saved one is an old version ('o'),
+    // which the nightly reset sets. If there is none, keep the button disabled.
+    const [canRecover, setCanRecover] = useState(false);
+    useEffect(() => {
+        let active = true;
+        (async () => {
+            try {
+                const sessionMail = sessionStorage.getItem('email');
+                const mail = state.emailId? state.emailId : sessionMail;
+                const response = await apiUrl.get(`/session-details/${mail}?sessionType=q`);
+                if (active) setCanRecover(response.data.length > 0 && response.data[0].session_version == 'o');
+            } catch (error) {
+                if (active) setCanRecover(false);
+            }
+        })();
+        return () => { active = false; };
+    }, []);
 
     function alertMessage(message){
         takeAction({type:"changeFailedAction", payload:message});
@@ -64,7 +82,7 @@ export default function Quicksessionsetup(){
                 takeAction({ type: "changeActivityState", payload: false });
                 alertMessage(response.data.message)
             } catch (error) {
-                alertMessage("Error while recovering the last session");
+                alertMessage(error.response?.data?.message || "Error while recovering the last session");
             }
         } else{
             takeAction({type: "changeQuickSessState", payload: true});
@@ -91,7 +109,7 @@ export default function Quicksessionsetup(){
         </div>
         <p className="formHint">The break must be at least 2 minutes, and both times must be later today, before 11:59 PM EST.</p>
         <div className="formActions">
-            {state.qsCombinedSubActivityData.length==0 && !state.qsession && <button type="button" className="formButton formButtonGhost formButtonLeft" onClick={(e)=>{restoreLastVersion(e)}}>Recover last session</button>}
+            <button type="button" className="formButton formButtonGhost formButtonLeft" disabled={!canRecover} title={canRecover ? "Restore the session you set up last time" : "No previous session to recover"} onClick={(e)=>{restoreLastVersion(e)}}>Recover last session</button>
             <button type="submit" className="formButton formButtonPrimary">Start session</button>
         </div>
     </form>

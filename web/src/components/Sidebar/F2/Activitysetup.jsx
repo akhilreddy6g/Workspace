@@ -41,6 +41,7 @@ export default function Activitysetup(){
     return <Activityform
         title="Add a daily activity"
         subtitle="Repeats every day as part of your daily schedule."
+        existingActivities={state.activityData}
         onSubmit={submitAddActivity}
         onClose={() => takeAction({type:"changeAddDailyActState", payload:false})}
     />;

@@ -40,6 +40,7 @@ export default function Currentactivitysetup(){
     return <Activityform
         title="Add an activity for today"
         subtitle="Added to today's schedule only."
+        existingActivities={state.combinedActivityData}
         onSubmit={submitAddActivity}
         onClose={() => takeAction({type:"changeCurrentDayState", payload:false})}
     />;

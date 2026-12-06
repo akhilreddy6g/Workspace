@@ -353,14 +353,14 @@ app.post("/update-notes/:email", verifyToken, async (req, res) => {
 app.patch("/edit-activity/:email", verifyToken, async (req, res) => {
     const startTimeRequest = Date.now();
     try {
-        const { actName, actStart, actEnd, actPriority, id } = req.body.data;
+        const { actName, actStart, actEnd, actPriority, actDescr, id } = req.body.data;
         const email = req.params.email;
         console.log(logPrefix);
         console.info({ message: 'Incoming request to edit activity', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, params: req.params, requestBody: req.body.data, userAgent: req.headers['user-agent']});
         try {
             await db.query(
-                "UPDATE daily_activities SET activity_name = $1, activity_priority = $2, activity_start_time = $3, activity_end_time = $4 WHERE activity_uuid = $5 AND user_email = $6", 
-                [actName, actPriority, actStart, actEnd, id, email]
+                "UPDATE daily_activities SET activity_name = $1, activity_priority = $2, activity_start_time = $3, activity_end_time = $4, activity_description = COALESCE($7, activity_description) WHERE activity_uuid = $5 AND user_email = $6", 
+                [actName, actPriority, actStart, actEnd, id, email, actDescr ?? null]
             );
             console.info({ message: `Successfully updated activity with ID: ${id}`, statusCode: 200, requestDuration: `${Date.now() - startTimeRequest}ms`, email, updatedFields: { actName, actStart, actEnd, actPriority }});
             try {
@@ -722,14 +722,14 @@ app.post("/add-missed-activities/:email", verifyToken, async (req, res) => {
 app.patch("/edit-missed-activity/:email", verifyToken, async (req, res) => {
     const startTimeRequest = Date.now();
     try {
-        const { actName, actStart, actEnd, actPriority, id } = req.body.data;
+        const { actName, actStart, actEnd, actPriority, actDescr, id } = req.body.data;
         const email = req.params.email;
         console.log(logPrefix);
         console.info({ message: 'Incoming request to edit missed activity', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, params: req.params, bodyData: req.body.data, userAgent: req.headers['user-agent']});
         try {
             await db.query(
-                "UPDATE missed_activities SET activity_name = $1, activity_priority = $2, activity_start_time = $3, activity_end_time = $4 WHERE activity_uuid = $5 AND user_email = $6",
-                [actName, actPriority, actStart, actEnd, id, email]
+                "UPDATE missed_activities SET activity_name = $1, activity_priority = $2, activity_start_time = $3, activity_end_time = $4, activity_description = COALESCE($7, activity_description) WHERE activity_uuid = $5 AND user_email = $6",
+                [actName, actPriority, actStart, actEnd, id, email, actDescr ?? null]
             );
             console.info({ message: `Successfully updated missed activity with id: ${id}`, statusCode: 200, requestDuration: `${Date.now() - startTimeRequest}ms`});
             console.log(logSuffix);
@@ -882,14 +882,14 @@ app.post("/add-upcoming-activity/:email", verifyToken, async (req, res) => {
 app.patch("/edit-upcoming-activity/:email", verifyToken, async (req, res) => {
     const startTimeRequest = Date.now();
     try {
-        const { actName, actStart, actEnd, actPriority, id } = req.body.data;
+        const { actName, actStart, actEnd, actPriority, actDescr, id } = req.body.data;
         const email = req.params.email;
         console.log(logPrefix);
         console.info({ message: 'Incoming request to edit an upcoming activity', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, params: req.params, bodyData: req.body.data, userAgent: req.headers['user-agent']});
         try {
             await db.query(
-                "UPDATE upcoming_activities SET activity_name = $1, activity_priority = $2, activity_start_time = $3, activity_end_time = $4 WHERE activity_uuid = $5 AND user_email = $6",
-                [actName, actPriority, actStart, actEnd, id, email]
+                "UPDATE upcoming_activities SET activity_name = $1, activity_priority = $2, activity_start_time = $3, activity_end_time = $4, activity_description = COALESCE($7, activity_description) WHERE activity_uuid = $5 AND user_email = $6",
+                [actName, actPriority, actStart, actEnd, id, email, actDescr ?? null]
             );
             console.info({ message: `Successfully updated the upcoming activity with id ${id}`, statusCode: 200, requestDuration: `${Date.now() - startTimeRequest}ms`});
             console.log(logSuffix);

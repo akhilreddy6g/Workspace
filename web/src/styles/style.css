@@ -2860,6 +2860,33 @@ div.csButtons{
     color: var(--danger);
 }
 
+.formWarning{
+    margin: -4px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--warning);
+    border-left-width: 4px;
+    border-radius: 10px;
+    background-color: var(--surface-accent);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.formWarningTitle{
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.formWarningList{
+    margin: 0 0 4px;
+    padding-left: 18px;
+}
+
+.formWarningHint{
+    margin: 0;
+    color: var(--text-muted);
+}
+
 .formHint{
     margin: -4px 0 0;
     font-size: 12.5px;
@@ -2929,8 +2956,13 @@ div.csButtons{
     border: 1px solid var(--border-strong);
 }
 
-.formButtonGhost:hover{
+.formButtonGhost:hover:not(:disabled){
     background-color: var(--hover);
+}
+
+.formButtonGhost:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .formButtonLeft{
