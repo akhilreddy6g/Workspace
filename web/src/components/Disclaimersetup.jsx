@@ -6,7 +6,7 @@ export default function Disclaimersetup(props){
     const {state, takeAction} = useContext(featuresTabHook);
     return <>
     {state.editActivity && <div className="overLay1"></div>}
-    {state.disclaimerButtons && <div className="overLay"></div>}
+    {state.disclaimerButtons && !state.disclaimerState && <div className="overLay"></div>}
     <Disclaimer message={`Do you want to ${state.currentAction}`}></Disclaimer>
     </>
 }

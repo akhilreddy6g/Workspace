@@ -16,6 +16,8 @@ export default function Missedactivitiesdates(props) {
                 startTime={object.activity_start_time.slice(0, 5)}
                 endTime={object.activity_end_time.slice(0, 5)}
                 priority={object.activity_priority}
+                description={object.activity_description}
+                date={props.date.slice(0, 10)}
             />
         );
     }

@@ -1,5 +1,6 @@
 import { useContext } from "react"
 import featuresTabHook from "./Noncomponents";
+import Formmodal from "./Forms/Formmodal";
 
 export default function Disclaimer(props){
     const {state, takeAction} = useContext(featuresTabHook);
@@ -11,23 +12,24 @@ export default function Disclaimer(props){
         state.resolve(true);
     }
     function preventDeleteActivity(event){
-        event.preventDefault();
+        event?.preventDefault();
         takeAction({type:"changeDisclaimerState", payload:false});
         takeAction({type:"changeDisclaimerButtons"});
         state.resolve(false);
     }
-    return ( state.disclaimerState && state.disclaimerButtons && <>
-        <div className="disclaimerFrame">
-        <div className={`disclaimerContainer ${state.disclaimerButtons? "disclaimerContainer1" : "disclaimerContainer2"}`}>
-        <div className="disclaimerTitle"><p id="staticDisclaimer">Disclaimer</p></div>
-        <div className="disclaimerAction"><p className="disclaimerContent">{props.message}</p> 
-        <div className={`criticalOps ${state.disclaimerButtons? "criticalOps1" : "criticalOps2"}`}>
-            <button className="criticalButton yesButton" onClick={(event) => {deleteActivity(event)}}>Yes</button>
-            <button className="criticalButton noButton" onClick={(event) => {preventDeleteActivity(event)}}>No</button>
-        </div>
-        </div>
-        </div>
-        </div>
-        </>
+    const message = (props.message || "").trim();
+    const question = /[?.!]$/.test(message) ? message : `${message}?`;
+    const destructive = /delete|remove/i.test(message);
+
+    return ( state.disclaimerState && state.disclaimerButtons &&
+        <Formmodal title="Please confirm" onClose={preventDeleteActivity} width="440px">
+            <div className="formBody">
+                <p className="confirmMessage">{question}</p>
+                <div className="formActions">
+                    <button type="button" className="formButton formButtonGhost" autoFocus={destructive} onClick={(event) => {preventDeleteActivity(event)}}>No</button>
+                    <button type="button" className={`formButton ${destructive ? "formButtonDanger" : "formButtonPrimary"}`} autoFocus={!destructive} onClick={(event) => {deleteActivity(event)}}>Yes</button>
+                </div>
+            </div>
+        </Formmodal>
     );
 };

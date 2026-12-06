@@ -25,10 +25,9 @@ export default function Addactivity(){
     }
     <div className={`scrollHideBottom ${state.darkMode? "scrollHideBottomDark" : "scrollHideBottomNormal"}`}></div>
     <div className="dailyActAddBar">
-    {(state.addDailyActState ? <div className="addActivityBar">
-        <Activitysetup></Activitysetup> </div> : <div className="currentActivities">
+    <div className="currentActivities">
         <button className="addCurrentActivityButton" onClick={()=>{takeAction({type:"changeAddDailyActState", payload:true})}}>Add Daily Activities</button> </div>
-    )}
+    {state.addDailyActState && <Activitysetup></Activitysetup>}
     </div>
     </>
 }

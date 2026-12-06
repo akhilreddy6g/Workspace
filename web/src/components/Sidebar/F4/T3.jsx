@@ -1,6 +1,6 @@
 import React, { useEffect, useContext, useState } from 'react';
 import featuresTabHook from '../../Noncomponents';
-import { apiUrl } from '../../Noncomponents';
+import { apiUrl, themeColor } from '../../Noncomponents';
 import { BarChart } from '@mui/x-charts/BarChart';
 
 export default function T3() {
@@ -124,23 +124,23 @@ export default function T3() {
     }
 
     function streakTabMapping(element, index){
-        return <div key={`activity-${index}-${element}`} className={`activity-${index}-${element} ${element==activity && "specialTab1"} defaultSTM`} onClick={()=>{changeNo(element)}} style={{border: state.darkMode? '1px solid white' : '1px solid black'}}>{element}</div>
+        return <div key={`activity-${index}-${element}`} className={`activity-${index}-${element} ${element==activity && "specialTab1"} defaultSTM`} onClick={()=>{changeNo(element)}} style={{border: '1px solid var(--border-strong)'}}>{element}</div>
     }
 
     function datesMapping(element, index) {
         return (
-            <div key={"dateTab" + element.date} className={`dateTab${element.date} ${element.activities.includes(activity) && "specialTab2"} defaultDT`} style={{border: state.darkMode? '0.1px solid white' : '0.1px solid black'}}>
-                <div key={"dindex" + index} className={`dindex-${index} defaultDI`} style={{color: state.darkMode ? 'white' : 'black'}}>{index + 1} </div>
-                <div key={"date"+ element.date} className={`date-${element.date} defaultD`} style={{color: state.darkMode ? 'white' : 'black'}}>{element.date}</div>
-                <div key={"streakOn" + element.date} className={`streakOn-${element.date} streakActNum`} style={{color: state.darkMode ? 'white' : 'black'}}>{element.activities.map(streakTabMapping)}</div>
+            <div key={"dateTab" + element.date} className={`dateTab${element.date} ${element.activities.includes(activity) && "specialTab2"} defaultDT`} style={{border: '0.1px solid var(--border-strong)'}}>
+                <div key={"dindex" + index} className={`dindex-${index} defaultDI`} style={{color: 'var(--text)'}}>{index + 1} </div>
+                <div key={"date"+ element.date} className={`date-${element.date} defaultD`} style={{color: 'var(--text)'}}>{element.date}</div>
+                <div key={"streakOn" + element.date} className={`streakOn-${element.date} streakActNum`} style={{color: 'var(--text)'}}>{element.activities.map(streakTabMapping)}</div>
             </div>
         );
     }
 
     function activitiesMapping(element, index){
-        return (<div key={"streakTab" + index} className={`streakTab-${index} ${index+1==activity && "specialTab1"} defaultST`} onClick={()=>{changeNo(index+1)}} style={{border: state.darkMode? '0.1px solid white' : '0.1px solid black'}}>
-        <div key={'aindex' + index} className={`aindex-${index} defaultAI`} style={{color: ( state.darkMode) ? 'white' : 'black'}}>{index+1}</div>
-        <div key={'activityElement' + index} className={`activityElement-${index} defaultAE`} style={{color: state.darkMode ? 'white' : 'black'}}>{element.activity_name}</div>
+        return (<div key={"streakTab" + index} className={`streakTab-${index} ${index+1==activity && "specialTab1"} defaultST`} onClick={()=>{changeNo(index+1)}} style={{border: '0.1px solid var(--border-strong)'}}>
+        <div key={'aindex' + index} className={`aindex-${index} defaultAI`} style={{color: 'var(--text)'}}>{index+1}</div>
+        <div key={'activityElement' + index} className={`activityElement-${index} defaultAE`} style={{color: 'var(--text)'}}>{element.activity_name}</div>
         </div>)
     }
 
@@ -151,7 +151,7 @@ export default function T3() {
     }, [state.trend, filter]);
 
     if (loading) {
-        return <div className={`loadingSpinner ${state.fthState ? "scheduleDisclaimer1" : "scheduleDisclaimer2"}`} ><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className={`loadingSpinner ${state.fthState ? "scheduleDisclaimer1" : "scheduleDisclaimer2"}`} ><p className="loadingText" style={{color: 'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return (
@@ -160,7 +160,7 @@ export default function T3() {
                 <div className='t3Frame'>
                     <div className='t3filterFrame'>
                         <div className='t3FilterContainer'>
-                             <p style={{color:state.darkMode? "white" : "black", margin:0}}>Select Daily Streak for : </p> 
+                             <p style={{color: 'var(--text)', margin:0}}>Select Daily Streak for : </p> 
                             <select name="t3Filter" value={filter} id="t3FilterIpBox" onChange={(e) => {
                                 const value = e.target.value;
                                 changeFilter(value);
@@ -174,7 +174,7 @@ export default function T3() {
                             </select>
                         </div>
                     </div>
-                    <div className='tnpT3' style={{border: `0.1 px solid ${state.darkMode? "white": "black"}`}}>
+                    <div className='tnpT3' style={{border: '0.1 px solid var(--border)'}}>
                         <div className='streakContainer-1'>
                             <div className='headingContainerInitial'>
                                 <div className='headingElement-1'>S.No</div>
@@ -192,9 +192,9 @@ export default function T3() {
                         </div>
                     </div>
                     { activity!=null &&
-                        <div className='streakStats' style={{color: state.darkMode? "white" : "black"}}>
-                            <p className='streakElements' style={{border: state.darkMode? "0.1px solid white" : "0.1px solid black", backgroundColor: actStreaks[actData[activity-1].activity_name].currentStreak>0 && "green"}}> Current Streak : {actStreaks!=null && actData!=null && activity!= null && actStreaks[actData[activity-1].activity_name].currentStreak} </p>
-                            <p className='streakElements' style={{border: state.darkMode? "0.1px solid white" : "0.1px solid black"}}> Max Streak : {actStreaks!=null && actData!=null && activity!= null && actStreaks[actData[activity-1].activity_name].maxStreak} </p>
+                        <div className='streakStats' style={{color: 'var(--text)'}}>
+                            <p className='streakElements' style={{border: '0.1px solid var(--border)', backgroundColor: actStreaks[actData[activity-1].activity_name].currentStreak>0 && 'var(--success)'}}> Current Streak : {actStreaks!=null && actData!=null && activity!= null && actStreaks[actData[activity-1].activity_name].currentStreak} </p>
+                            <p className='streakElements' style={{border: '0.1px solid var(--border)'}}> Max Streak : {actStreaks!=null && actData!=null && activity!= null && actStreaks[actData[activity-1].activity_name].maxStreak} </p>
                         </div>
                     }
                     <div
@@ -206,33 +206,34 @@ export default function T3() {
                                     scaleType: 'band',
                                     data: Object.keys(actStreaks),
                                     label: 'Activities',
-                                    labelStyle: { fill: state.darkMode? 'white' : 'black' }, 
-                                    tickLabelStyle: { fill: state.darkMode? 'white' : 'black' }, 
+                                    labelStyle: { fill:themeColor('--text', state.darkMode) }, 
+                                    tickLabelStyle: { fill:themeColor('--text', state.darkMode) }, 
                                 }
                             ]}
                             yAxis={[
                                 {
                                     label: "No of Days",
-                                    labelStyle: { fill: state.darkMode? 'white' : 'black' }, 
-                                    tickLabelStyle: { fill: state.darkMode? 'white' : 'black' }, 
+                                    labelStyle: { fill:themeColor('--text', state.darkMode) }, 
+                                    tickLabelStyle: { fill:themeColor('--text', state.darkMode) }, 
                                 }
                             ]}
                             series={[
                                 {
                                     label: "Max Streak",
-                                    labelStyle: { fill: state.darkMode? 'white' : 'black' }, 
+                                    labelStyle: { fill:themeColor('--text', state.darkMode) }, 
                                     name: 'Max Streak',
                                     data: Object.keys(actStreaks).map((key) => actStreaks[key].maxStreak), 
-                                    color: 'orangered',
+                                    color: themeColor('--chart-2', state.darkMode),
                                 },
                                 {
                                     label: "Current Streak",
-                                    labelStyle: { fill: state.darkMode? 'white' : 'black' }, 
+                                    labelStyle: { fill:themeColor('--text', state.darkMode) }, 
                                     name: 'Current Streak',
                                     data: Object.keys(actStreaks).map((key) => actStreaks[key].currentStreak),
-                                    color: 'green',
+                                    color: themeColor('--chart-1', state.darkMode),
                                 }
                             ]}
+                            slotProps={{ legend: { labelStyle: { fill: themeColor('--text', state.darkMode) } } }}
                             width={1000}
                             height={300}
                         />

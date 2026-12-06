@@ -36,6 +36,7 @@ export default function Dailyactivities(){
       startTime={object.activity_start_time.slice(0,5)} 
       endTime={object.activity_end_time.slice(0,5)} 
       priority={object.activity_priority}
+      description={object.activity_description}
       status={object.activity_status}/>
     };
 
@@ -44,7 +45,7 @@ export default function Dailyactivities(){
     },[state.updateActivity]);
 
     if (loading) {
-      return <div className="loadingSpinner" ><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+      return <div className="loadingSpinner" ><p className="loadingText" style={{color:'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return <>

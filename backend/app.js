@@ -6,8 +6,19 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import cookieParser from "cookie-parser";
 import { config } from "dotenv";
+import { fileURLToPath } from "url";
+import path from "path";
 
-config();
+// Load env vars from backend/.env, falling back to the repo-root .env (the one
+// docker-compose uses), regardless of which directory the server is started from.
+const backendDir = path.dirname(fileURLToPath(import.meta.url));
+config({ path: [path.join(backendDir, ".env"), path.join(backendDir, "..", ".env")] });
+
+const missingEnv = ["ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET"].filter((name) => !process.env[name]);
+if (missingEnv.length) {
+    console.error(`Missing required env var(s): ${missingEnv.join(", ")}. Copy .env.example to .env at the repo root and fill them in.`);
+    process.exit(1);
+}
 
 const app = express();
 const JWT_SECRET = process.env.ACCESS_TOKEN_SECRET ;
@@ -62,12 +73,12 @@ app.post("/authenticate/:email", async (req, res) => {
     try {
         const email = req.params.email;
         const demoPassword = email=='demouser@gmail.com'? process.env.DEMO_PASS: '';
-        const password = req.query.password || demoPassword;
+        const password = req.body.password || demoPassword;
         console.log(logPrefix);
         if (!password || !email) {
             return res.status(200).json({ error: 'Email and password are required.' });
         }
-        console.info({message: 'Incoming authentication request', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, queryParams: req.query, userAgent: req.headers['user-agent']});
+        console.info({message: 'Incoming authentication request', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, userAgent: req.headers['user-agent']});
         try {
             const user = await db.query("SELECT * FROM users WHERE user_email=$1", [email]);
             if (user.rows.length === 0) {
@@ -148,9 +159,9 @@ app.post("/register/:email", async (req, res) => {
     const startTimeRequest = Date.now();
     try {
         const email = req.params.email;
-        const password = req.query.password;
+        const password = req.body.password;
         console.log(logPrefix);
-        console.info({ message: 'Incoming registration request', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, bodyData: req.body, userAgent: req.headers['user-agent'] });
+        console.info({ message: 'Incoming registration request', timestamp: new Date().toISOString(), method: req.method, path: req.originalUrl, userAgent: req.headers['user-agent'] });
         try {
             const user = await db.query("SELECT * FROM users WHERE user_email=$1", [email]);
             if (user.rows.length === 0) {

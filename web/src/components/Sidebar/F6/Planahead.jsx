@@ -54,6 +54,7 @@ export default function Planahead(){
             startTime={object.activity_start_time.slice(0,5)} 
             endTime={object.activity_end_time.slice(0,5)} 
             priority={object.activity_priority}
+            description={object.activity_description}
             />
         );
     };
@@ -69,15 +70,15 @@ export default function Planahead(){
     },[state.updateUpcomActivity, state.actDate]);
 
     if (loading) {
-        return <div className="loadingSpinner"><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className="loadingSpinner"><p className="loadingText" style={{color:'var(--text)'}}>Loading, please wait...</p></div>;
     }
     
     return (<>{state.editUpcActivity && <div className="overLay1"></div>}
     <div className="planAhead">
         {dates.map(mapping)}
         <Activityheader></Activityheader>
-        {(state.addUpcActState ? <div className="addActivityBar">
-        <Addactivitybar></Addactivitybar> </div> : <div className="currentActivities">
+        <div className="currentActivities">
         <button className="addCurrentActivityButton" onClick={()=>{takeAction({type:"changeAddUpcActState", payload:true})}}><p  className="upcDate"> Add Activities on <span >{state.actDate.toLocaleDateString('en-US', options)}</span></p></button> </div>
-    )}</div> {data && data.length>0 && <div className={`activityContainer ${state.editUpcActivity && "activityContainer3"}`} style={{top: "225px"}} id="actContainer">{data.map(activityMapping)}</div>}</>)
+        {state.addUpcActState && <Addactivitybar></Addactivitybar>}
+    </div> {data && data.length>0 && <div className={`activityContainer ${state.editUpcActivity && "activityContainer3"}`} style={{top: "225px"}} id="actContainer">{data.map(activityMapping)}</div>}</>)
 };

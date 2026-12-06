@@ -2,7 +2,7 @@ import React, { useEffect, useContext, useState } from 'react';
 import featuresTabHook from '../../Noncomponents';
 import { Bar } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
-import { apiUrl } from '../../Noncomponents';
+import { apiUrl, themeColor } from '../../Noncomponents';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -24,13 +24,13 @@ export default function T2() {
             title: {
                 display: true,
                 text: 'Skipped Activities vs Completed Activities',
-                color: state.darkMode ? 'white' : 'black'
+                color:themeColor('--text', state.darkMode)
             },
             legend: {
                 display: true,
                 position: 'top',
                 labels: {
-                    color: state.darkMode ? 'white' : 'black'
+                    color:themeColor('--text', state.darkMode)
                 }
             },
             datalabels: {
@@ -43,17 +43,17 @@ export default function T2() {
                 title: {
                     display: true,
                     text: 'Date',
-                    color: state.darkMode ? 'white' : 'black',
+                    color:themeColor('--text', state.darkMode),
                 },
                 grid: {
                     display: false,
                 },
                 ticks: {
-                    color: state.darkMode ? 'white' : 'black'
+                    color:themeColor('--text', state.darkMode)
                 },
                 border: {
                     display: true,
-                    color: state.darkMode ? 'white' : 'black',
+                    color:themeColor('--text', state.darkMode),
                     width: 0.5
                 }
             },
@@ -62,17 +62,17 @@ export default function T2() {
                 title: {
                     display: true,
                     text: 'No of Activities',
-                    color: state.darkMode ? 'white' : 'black'
+                    color:themeColor('--text', state.darkMode)
                 },
                 grid: {
                     display: false
                 },
                 ticks: {
-                    color: state.darkMode ? 'white' : 'black'
+                    color:themeColor('--text', state.darkMode)
                 },
                 border: {
                     display: true,
-                    color: state.darkMode ? 'white' : 'black',
+                    color:themeColor('--text', state.darkMode),
                     width: 0.5
                 }
             },
@@ -101,15 +101,15 @@ export default function T2() {
             {
                 label: 'Skipped',
                 data: statData.map(item => item.skipped_activities),
-                backgroundColor: 'red',
-                borderColor: 'red',
+                backgroundColor: themeColor('--danger', state.darkMode),
+                borderColor: themeColor('--danger', state.darkMode),
                 borderWidth: 1,
             },
             {
                 label: 'Completed',
                 data: statData.map(item => item.completed_activities),
-                backgroundColor: 'green',
-                borderColor: 'green',
+                backgroundColor: themeColor('--success', state.darkMode),
+                borderColor: themeColor('--success', state.darkMode),
                 borderWidth: 1,
             },
         ],
@@ -122,7 +122,7 @@ export default function T2() {
     }, [state.trend, filter]);
 
     if (loading) {
-        return <div className="loadingSpinner" ><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className="loadingSpinner" ><p className="loadingText" style={{color: 'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return (
@@ -143,7 +143,7 @@ export default function T2() {
                         </select>
                     </div>
                 </div>
-                <div className='tnpT1' style={{color: state.darkMode ? 'white' : 'black'}}>
+                <div className='tnpT1' style={{color: 'var(--text)'}}>
                     <Bar data={chartData} options={options} />
                 </div>
             </>

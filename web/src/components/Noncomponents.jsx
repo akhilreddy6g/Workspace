@@ -3,6 +3,21 @@ import axios from "axios";
 
 const featuresTabHook = createContext();
 
+// Resolves a theme color token (e.g. '--primary') to its value for the given mode.
+// Charts draw on canvas/SVG and can't use CSS variables directly.
+const themeProbes = {};
+export function themeColor(token, darkMode) {
+  const mode = darkMode ? 'themeDark' : 'themeLight';
+  if (!themeProbes[mode]) {
+    const probe = document.createElement('div');
+    probe.className = mode;
+    probe.hidden = true;
+    document.body.appendChild(probe);
+    themeProbes[mode] = probe;
+  }
+  return getComputedStyle(themeProbes[mode]).getPropertyValue(token).trim();
+}
+
 export function dayStatus(){
     const time = new Date().getHours();
     if((time>=0 && time <=6) || time>=19){

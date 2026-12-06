@@ -94,8 +94,8 @@ export default function Qsession(){
                     {data.map(activityMapping)}
                 </div>}
                 {state.qsession[0] && state.qsession[0] !== null && (
-                    <div className="qsessionInfo" style={{backgroundColor: state.darkMode? "rgb(48, 48, 48)" : "white", top:state.qsCombinedSubActivityData && state.qsCombinedSubActivityData.length<1 && "125px"}}>
-                        <div className="qsessionBar" style={{border: state.darkMode? "0.1px solid white" : "0.1px solid black"}} onMouseOver={()=>{changeHover(true)}} onMouseLeave={()=>{changeHover(false)}}>
+                    <div className="qsessionInfo" style={{ top:state.qsCombinedSubActivityData && state.qsCombinedSubActivityData.length<1 && "125px"}}>
+                        <div className="qsessionBar" style={{border: '0.1px solid var(--border)'}} onMouseOver={()=>{changeHover(true)}} onMouseLeave={()=>{changeHover(false)}}>
                             <div className="qsessionTimeContainer" style={{justifyContent: sessionHover && "center"}}>
                                 {!sessionHover && state.qsession[0] && state.qsession[0] !== null && (<p className="qsessTcElement" id="qsHide">{convertTimeToAmPm(state.qsession[0].session_start_time)}</p>)}
                                 {!sessionHover && state.qsession[0] && state.qsession[0] !== null && (<p className="qsessTcElement">Quick Session</p>)}
@@ -104,7 +104,7 @@ export default function Qsession(){
                             </div>
                             {progress > 2 && <div className="qsessTimeBar" style={{ width: `${progress}%` }}></div>}
                         </div>
-                        <div className="qsessionBreakBar" style={{border: state.darkMode? "0.1px solid white" : "0.1px solid black"}} onMouseOver={()=>{changeBHover(true)}} onMouseLeave={()=>{changeBHover(false)}}>
+                        <div className="qsessionBreakBar" style={{border: '0.1px solid var(--border)'}} onMouseOver={()=>{changeBHover(true)}} onMouseLeave={()=>{changeBHover(false)}}>
                             <div className="qsessionBreakTimeContainer" style={{justifyContent: breakHover && "center"}}>
                                 {!breakHover && state.qsession[0] && state.qsession[0] !== null && (<p className="qsessBTcElement" id="qsHide">{convertTimeToAmPm(minutesTo24hr(timeToMinutes(state.qsession[0].session_end_time) - state.qsession[0].break_time))}</p>)}
                                 {!breakHover && state.qsession[0] && state.qsession[0] !== null && (<p className="qsessBTcElement">Break</p>)}

@@ -1,4 +1,5 @@
 import {useContext, useEffect, useState} from "react";
+import Formmodal from "../../Forms/Formmodal";
 import featuresTabHook from "../../Noncomponents";
 import Quicksessionsetup from "./Quicksessionsetup";
 import { apiUrl } from "../../Noncomponents";
@@ -29,7 +30,7 @@ export default function Quicksession(){
     }, [state.updateActivity])
 
     if (loading) {
-        return <div className="loadingSpinner"><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className="loadingSpinner"><p className="loadingText" style={{color:'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return <>
@@ -44,17 +45,11 @@ export default function Quicksession(){
 
     {((state.qsCombinedSubActivityData && state.qsCombinedSubActivityData.length>0) || (state.qsession && state.qsession[0] && state.qsession[0] !== null)) && <Qsession></Qsession>}
         
-    {state.qastate?
-    <div className="overLay">
-    <div className={`setQuickSess ${state.darkMode && "setQuickSess1"}`}>
-        <div className={`toolBar ${state.darkMode && "toolBar1"}`}>
-            <p className="setDayContext setQuickSessContext">Setup Quick Session</p>
-            <button className="closeSetDayButton" onClick={() => {takeAction({type:"changeQuickSessState"});}}>x</button>
-        </div>
+    {state.qastate &&
+    <Formmodal title="Set up a quick session" subtitle="One focused session, followed by a break." onClose={() => {takeAction({type:"changeQuickSessState"});}} width="460px">
         <Quicksessionsetup></Quicksessionsetup>
-    </div>
-    </div>: 
+    </Formmodal>}
     <div className="currentActivities" style={{top:"93.3vh"}}>
-    <button className="addCurrentActivityButton" onClick={()=>{takeAction({type: "changeQuickSessState"})}}>Setup Session</button> </div>}
+    <button className="addCurrentActivityButton" onClick={()=>{takeAction({type: "changeQuickSessState"})}}>Setup Session</button> </div>
     </>
 }

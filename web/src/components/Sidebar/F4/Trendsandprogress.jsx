@@ -6,7 +6,7 @@ import T2 from "./T2";
 import T3 from "./T3";
 
 export default function Trendsandprogress(){
-    var trends = [{trend: 'Time Sceduled based on Activity Priority', index: 0}, {trend: 'No of Activities Skipped and Completed Over Time', index: 1}, {trend: 'Daily Activity Streak', index: 2}]
+    var trends = [{trend: 'Time Scheduled based on Activity Priority', index: 0}, {trend: 'No of Activities Skipped and Completed Over Time', index: 1}, {trend: 'Daily Activity Streak', index: 2}]
     const {state, takeAction} = useContext(featuresTabHook);
 
     function mapping(object){

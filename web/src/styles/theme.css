@@ -1,0 +1,129 @@
+/*
+ * Workspace color tokens: "Ivory & Evergreen" palette.
+ * Every color in the app comes from these variables; change a value here and it updates everywhere.
+ * Light mode is the default. Dark mode applies while the app shows .mainBackground1 (Header.jsx).
+ * .themeLight / .themeDark let charts (canvas/SVG) read a mode's values: see themeColor() in Noncomponents.jsx.
+ */
+
+:root,
+.themeLight {
+  /* Surfaces */
+  --bg: #ffffff;
+  --surface: #faf7f1;
+  --surface-2: #ebe6db;
+  --surface-accent: #efeadf;
+  --hover: #e3dccd;
+  --panel-header: #efeadf;
+  --panel-header-text: #1c2421;
+  --track: #ebe6db;
+  /* Header and login */
+  --header-bg: #17302a;
+  --header-border: #17302a;
+  --header-text: #f5f1e8;
+  --hero-bg: radial-gradient(
+    120% 90% at 20% 10%,
+    #24493f 0%,
+    #17302a 55%,
+    #10221d 100%
+  );
+  --hero-text: #f5f1e8;
+  --clock: #d9be8c;
+  /* Text and borders */
+  --text: #1c2421;
+  --text-muted: #6a716c;
+  --border: #dfd8ca;
+  --border-strong: #c9c0af;
+  /* Brand */
+  --primary: #1f5c4d;
+  --primary-hover: #174a3e;
+  --primary-soft: #e2ece7;
+  --primary-text: #174a3e;
+  --on-primary: #ffffff;
+  --focus-ring: rgba(31, 92, 77, 0.18);
+  --accent: #b08d57;
+  --accent-gradient: linear-gradient(125deg, #17302a 0%, #24584a 100%);
+  --glow: 0 6px 18px rgba(23, 48, 42, 0.28);
+  --selected: #e2ece7;
+  /* Status */
+  --success: #2e7d5b;
+  --success-strong: #1e5a40;
+  --danger: #b04a3e;
+  --danger-muted: #c9847a;
+  --warning: #bf8a35;
+  --status-idle: #3b4440;
+  --on-strong: #ffffff;
+  /* Overlays and shadows */
+  --overlay: rgba(23, 30, 27, 0.4);
+  --shadow: 0 1px 2px rgba(28, 36, 33, 0.05), 0 2px 8px rgba(28, 36, 33, 0.05);
+  --shadow-lg: 0 12px 40px rgba(28, 36, 33, 0.16);
+  /* Sessions */
+  --session-bg: #1f5c4d;
+  --session-bg-2: #17302a;
+  --session-text: #f5f1e8;
+  --done-gradient: linear-gradient(90deg, #dcd5c8, #efebe3, #dcd5c8);
+  /* Charts */
+  --chart-high: #b04a3e;
+  --chart-mid: #c9a25e;
+  --chart-low: #2e7d5b;
+  --chart-1: #1f5c4d;
+  --chart-2: #c9a25e;
+}
+
+:root:has(.mainBackground1),
+.themeDark {
+  /* Surfaces */
+  --bg: #0e1412;
+  --surface: #151d1a;
+  --surface-2: #121916;
+  --surface-accent: #1a2420;
+  --hover: #1f2b26;
+  --panel-header: #1a2420;
+  --panel-header-text: #ece7dd;
+  --track: #1a2420;
+  /* Header and login */
+  --header-bg: #0b100e;
+  --header-border: #1f2b26;
+  --header-text: #ece7dd;
+  --hero-bg: #0b100e;
+  --hero-text: #ece7dd;
+  --clock: #d4b47a;
+  /* Text and borders */
+  --text: #ece7dd;
+  --text-muted: #97a29c;
+  --border: #24312c;
+  --border-strong: #33443d;
+  /* Brand */
+  --primary: #3f9a80;
+  --primary-hover: #52b095;
+  --primary-soft: #1a332b;
+  --primary-text: #7ccbb2;
+  --on-primary: #0b100e;
+  --focus-ring: rgba(63, 154, 128, 0.25);
+  --accent: #d4b47a;
+  --accent-gradient: linear-gradient(125deg, #1f5c4d 0%, #3f9a80 100%);
+  --glow: 0 6px 22px rgba(63, 154, 128, 0.25);
+  --selected: #1f3a31;
+  /* Status */
+  --success: #47a97f;
+  --success-strong: #2f855f;
+  --danger: #dd7468;
+  --danger-muted: #9c554c;
+  --warning: #d7a54c;
+  --status-idle: #4a5751;
+  --on-strong: #ffffff;
+  /* Overlays and shadows */
+  --overlay: rgba(0, 0, 0, 0.55);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  /* Sessions */
+  --session-bg: #1a332b;
+  --session-bg-2: #14261f;
+  --session-text: #ece7dd;
+  --done-gradient: linear-gradient(90deg, #24312c, #33443d, #24312c);
+  /* Charts */
+  --chart-high: #dd7468;
+  --chart-mid: #d4b47a;
+  --chart-low: #47a97f;
+  --chart-1: #3f9a80;
+  --chart-2: #d4b47a;
+}

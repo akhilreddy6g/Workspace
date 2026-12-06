@@ -71,16 +71,28 @@ export default function Quicksessionsetup(){
         }
     }
 
-    return <div className={`sessionSetup quickSession sessform ${state.darkMode && "sessionSetup1"}`}>
-        <form className="setDayForm setQuickSession" action="/quick-session" method="post" onSubmit={handleSubmit}>
-        <label className="sessionFormLabel" id="startTime" htmlFor="startTime">Start Time</label>
-        <input className="sessionFormInput" required type="time" name="startTime" id="sessStart"/><br/>
-        <label className="sessionFormLabel" id="endTime" htmlFor="endTime">End Time</label>
-        <input className="sessionFormInput" required type="time" name="endTime" id="sessEnd" /><br/>
-        <label className="sessionFormLabel" id="breakTime" htmlFor="breakTime">Break Time</label>
-        <input className="sessionFormInput" required type="number" min={2} name="breakTime" id="sessBreakTime" placeholder="min"/><br/>
-        <button type="submit" id="submitSessionButton" style={{marginLeft: state.qsCombinedSubActivityData.length>0 || state.qsession && "90px"}}>Submit</button>
-        {state.qsCombinedSubActivityData.length==0 && !state.qsession && <button type="button" id="submitSessionButton" onClick={(e)=>{restoreLastVersion(e)}}>Recover</button>}
-        </form>
-    </div>
+    return <form className="formBody" onSubmit={handleSubmit}>
+        <div className="formRow formRow2">
+            <div className="formField">
+                <label className="formLabel" htmlFor="sessStart">Start time <span className="formRequired">*</span></label>
+                <input className="formInput" required autoFocus type="time" name="startTime" id="sessStart"/>
+            </div>
+            <div className="formField">
+                <label className="formLabel" htmlFor="sessEnd">End time <span className="formRequired">*</span></label>
+                <input className="formInput" required type="time" name="endTime" id="sessEnd"/>
+            </div>
+        </div>
+        <div className="formField">
+            <label className="formLabel" htmlFor="sessBreakTime">Break length <span className="formRequired">*</span></label>
+            <div className="formInputSuffix">
+                <input className="formInput" required type="number" min={2} name="breakTime" id="sessBreakTime" placeholder="e.g. 5"/>
+                <span className="formSuffix">min</span>
+            </div>
+        </div>
+        <p className="formHint">The break must be at least 2 minutes, and both times must be later today, before 11:59 PM EST.</p>
+        <div className="formActions">
+            {state.qsCombinedSubActivityData.length==0 && !state.qsession && <button type="button" className="formButton formButtonGhost formButtonLeft" onClick={(e)=>{restoreLastVersion(e)}}>Recover last session</button>}
+            <button type="submit" className="formButton formButtonPrimary">Start session</button>
+        </div>
+    </form>
 }

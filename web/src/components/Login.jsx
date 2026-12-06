@@ -16,7 +16,7 @@ export default function Login() {
   const [error, setError] = useState(" ");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { state, takeAction } = useContext(featuresTabHook);
+  const { takeAction } = useContext(featuresTabHook);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,7 +24,7 @@ export default function Login() {
       const authRoute = action.primary === login ? "authenticate" : "register";
       const sessionMail = sessionStorage.getItem('email');
       const mail = sessionMail ? sessionMail : email.toLowerCase();
-      const response = await apiUrl.post(`/${authRoute}/${mail}?password=${password}`);
+      const response = await apiUrl.post(`/${authRoute}/${encodeURIComponent(mail)}`, { password });
       if (response.data.isAuthenticated) {
         setLoading(true); 
         const accessToken = response.data.token;
@@ -103,13 +103,13 @@ export default function Login() {
 
   return (loading ? (
     <div className="loadingScreen">
-      <p className='loadingText' style={{color: state.darkMode? 'white' : 'black'}}>Logging you in...</p>
+      <p className='loadingText' style={{color:'var(--text)'}}>Logging you in...</p>
     </div>
   ) : ( <div className='homepage'>
       <div className='appTitleContainer'>
         <h1 className='appTitle'>Workspace</h1>
       </div>
-      <div className='authContainer' style={{ color: 'black'}}>
+      <div className='authContainer' style={{ color: 'var(--text)'}}>
         <div className='loginSetup'>
           <h1 className='loginTitle'>{action.primary}</h1>
           <form className="userInfoForm" onSubmit={handleSubmit}>
@@ -132,8 +132,8 @@ export default function Login() {
             </div>
           </form>
           <div className='signUpNDemoContainer'>
-            <button className='signUpButton' style={{borderBottom: '1px solid black'}} onClick={changeUserAuth}>{action.secondary}</button>
-            <button className='demoButton' style={{borderBottom: '1px solid black'}} onClick={demoAuth}>Demo</button>
+            <button className='signUpButton' style={{borderBottom: '1px solid var(--primary)'}} onClick={changeUserAuth}>{action.secondary}</button>
+            <button className='demoButton' style={{borderBottom: '1px solid var(--primary)'}} onClick={demoAuth}>Demo</button>
           </div>
           <div className='authFailContainer'>
             {error && <p className='errorText'>{error}</p>}

@@ -58,7 +58,7 @@ export default function Missedactivitysetup(){
     }, [state.updateMissedActivity]);
 
     if (loading) {
-        return <div className="loadingSpinner" ><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className="loadingSpinner" ><p className="loadingText" style={{color:'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return (

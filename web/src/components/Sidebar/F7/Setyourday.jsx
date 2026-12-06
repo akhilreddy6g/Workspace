@@ -1,4 +1,5 @@
 import {useContext, useState, useEffect, useRef} from "react";
+import Formmodal from "../../Forms/Formmodal";
 import featuresTabHook from "../../Noncomponents";
 import Sessionsetup from "./Sessionsetup";
 import Session from "./Session";
@@ -39,15 +40,15 @@ export default function Setyourday(){
                     if(ast>=sst && ast<bet){
                         nameAndColor.push(element.activity_name);
                         if(element.activity_status==1){
-                            nameAndColor.push('green');
+                            nameAndColor.push('var(--success)');
                         } else if(element.activity_status==0){
-                            nameAndColor.push('red');
+                            nameAndColor.push('var(--danger)');
                         } else if(sst>pt){
-                            nameAndColor.push('black');
+                            nameAndColor.push('var(--status-idle)');
                         } else if(pt>sst && pt<set) {
-                            nameAndColor.push('orange');
+                            nameAndColor.push('var(--warning)');
                         } else if(element.activity_status!=1 && pt>set) {
-                            nameAndColor.push('red');
+                            nameAndColor.push('var(--danger)');
                         }
                     }
                     if(nameAndColor.length>0){
@@ -122,7 +123,7 @@ export default function Setyourday(){
     }, [state.updateActivity])
 
     if (loading) {
-        return <div className="loadingSpinner"><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className="loadingSpinner"><p className="loadingText" style={{color:'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return <>  
@@ -134,18 +135,11 @@ export default function Setyourday(){
         {todaySessions && todaySessions.length>0 && todaySessions.map(mapping)}
     </div>
     </div>
-     {state.stdState? 
-        <div className="overLay">
-        <div className={`setDay ${state.darkMode ? "setDay1" : "setDay2"}`}>
-            <div className={`toolBar ${state.darkMode && "toolBar1"}`}>
-                <p className="setDayContext">Setup Sessions</p>
-                <button className="closeSetDayButton" onClick={() => {takeAction({type:"changeStdState"})}}>x</button>
-            </div>
+     {state.stdState &&
+        <Formmodal title="Set up sessions" subtitle="Split your time into focused sessions with breaks in between." onClose={() => {takeAction({type:"changeStdState"})}} width="460px">
             <Sessionsetup></Sessionsetup>
-        </div>
-        </div> : 
+        </Formmodal>}
         <div className="currentActivities">
         <button className="addCurrentActivityButton" onClick={()=>{takeAction({type: "changeStdState"})}}>Setup Sessions</button> </div>
-    }
     </>
     }

@@ -65,21 +65,21 @@ export default function Session(props){
 
     const getSessionBackgroundColor = () => {
         if(progress==100){
-            return "black"
+            return 'var(--status-idle)'
         } else if(progress==0){
-            return "rgb(255, 255, 144)"
+            return 'var(--surface-accent)'
         } else {
-            return "orange"
+            return 'var(--warning)'
         }
     };
 
     const getBreakBackgroundColor = () => {
         if(breakProgress==100){
-            return "black"
+            return 'var(--status-idle)'
         }else if(breakProgress==0){
-            return "rgb(255, 255, 144)"
+            return 'var(--surface-accent)'
         } else {
-            return "orange"
+            return 'var(--warning)'
         }
     };
 
@@ -99,7 +99,7 @@ export default function Session(props){
 
     function activityTab(element, idx){
         return (
-            <div key={`actName-${idx}`} className="sessionActNames" style={{textAlign:"center", border:"0.1px solid black", backgroundColor:element[1], textDecoration:element[1]=="green" && "line-through", color:"white", fontSize:"12px"}}>{element[0]}</div>
+            <div key={`actName-${idx}`} className="sessionActNames" style={{textAlign:"center", border:"0.1px solid var(--border-strong)", backgroundColor:element[1], textDecoration:element[1]=='var(--success)' && "line-through", color:'var(--on-strong)', fontSize:"12px"}}>{element[0]}</div>
         )
     }
 
@@ -109,9 +109,9 @@ export default function Session(props){
         const st = timeToMinutes(props.startTime24Hr); 
         const et = timeToMinutes(props.endTime24Hr); 
         if(ct >= st && ct < et){
-            return 'linear-gradient(to right ,rgb(42, 42, 243), rgba(144, 10, 144, 0.925))'
+            return 'var(--accent-gradient)'
         } else if(remBreakTime=="00 : 00"){
-            return 'linear-gradient(to right, grey, lightgray, grey)'
+            return 'var(--done-gradient)'
         } return '';
     }
 
@@ -121,9 +121,9 @@ export default function Session(props){
         const st = timeToMinutes(props.startTime24Hr); 
         const et = timeToMinutes(props.endTime24Hr); 
         if((ct >= st && ct <= et) || ct<st){
-            return 'white'
+            return 'var(--on-strong)'
         } else {
-            return 'black'
+            return 'var(--text)'
         }
     }
 
@@ -133,9 +133,9 @@ export default function Session(props){
         const st = timeToMinutes(props.breakStartTime24Hr); 
         const et = timeToMinutes(props.breakEndTime24Hr); 
         if(ct >= st && ct < et){
-            return 'linear-gradient(to right ,rgb(42, 42, 243), rgba(144, 10, 144, 0.925))'
+            return 'var(--accent-gradient)'
         } else if(remBreakTime=="00 : 00"){
-            return 'linear-gradient(to right, grey, lightgray, grey)'
+            return 'var(--done-gradient)'
         } return '';
     }
 
@@ -145,9 +145,9 @@ export default function Session(props){
         const st = timeToMinutes(props.breakStartTime24Hr); 
         const et = timeToMinutes(props.breakEndTime24Hr); 
         if((ct >= st && ct < et) || ct<st){
-            return 'white'
+            return 'var(--on-strong)'
         } else {
-            return 'black'
+            return 'var(--text)'
         }
     }
 
@@ -183,7 +183,7 @@ export default function Session(props){
                 <div className="sessionStartTimeCont">{props.startTime}</div>
                 <div className="sessionProgressStatus">
                     <div className="fillBar" style={{width: progress+'%', backgroundColor: getSessionBackgroundColor(), borderRadius:"5px"}}>
-                    {(progress>10 && <div className="activityCurrentStatus1" style={{backgroundColor:"white"}}>{progress==100 && <img className="activityStatusImg1" src='./assets/greenok.svg' alt="activityStatus" />}</div>)}
+                    {(progress>10 && <div className="activityCurrentStatus1" style={{backgroundColor:'var(--on-strong)'}}>{progress==100 && <img className="activityStatusImg1" src='./assets/greenok.svg' alt="activityStatus" />}</div>)}
                     </div>
                 </div>
                 <div className="sessionEndTimeCont">{props.endTime}</div>
@@ -203,7 +203,7 @@ export default function Session(props){
                 <div className="sessionStartTimeCont">{props.breakStartTime}</div>
                 <div className="sessionProgressStatus">
                     <div className="fillBar" style={{width: breakProgress+'%', backgroundColor: getBreakBackgroundColor(), borderRadius:"5px"}}>
-                    {(breakProgress>10 && <div className="activityCurrentStatus1" style={{backgroundColor:"white"}}> {breakProgress==100 && <img className="activityStatusImg1" src='./assets/greenok.svg' alt="activityStatus" />}</div>)}
+                    {(breakProgress>10 && <div className="activityCurrentStatus1" style={{backgroundColor:'var(--on-strong)'}}> {breakProgress==100 && <img className="activityStatusImg1" src='./assets/greenok.svg' alt="activityStatus" />}</div>)}
                     </div>
                 </div>
                 <div className="sessionEndTimeCont">{props.breakEndTime}</div>

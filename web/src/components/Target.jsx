@@ -3,7 +3,7 @@ import featuresTabHook from './Noncomponents';
 import { useContext, useEffect, useState} from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import { timeToMinutes, currentTimeInMinutes } from './Noncomponents';
-import { apiUrl } from './Noncomponents';
+import { apiUrl, themeColor } from './Noncomponents';
 import { convertTimeToAmPm } from './Noncomponents';
 
 ChartJS.register(ArcElement, Tooltip, Legend, Title);
@@ -15,19 +15,19 @@ function alertMessage(message){
     }, 3500);
   }
 
-function getColor(status, startTime, endTime, statusList) {
+function getColor(status, startTime, endTime, statusList, darkMode) {
     if (status == 0) {
         statusList.push("Skipped");
-        return "red";
+        return themeColor('--danger', darkMode);
     } else if (status == 1) {
         statusList.push("Completed");
-        return 'green';
+        return themeColor('--success', darkMode);
     } else if (status == null && startTime < currentTimeInMinutes() && currentTimeInMinutes() < endTime) {
         statusList.push("In Progress");
-        return 'orange';
+        return themeColor('--warning', darkMode);
     } else if (status == null) {
         statusList.push("Not Started Yet");
-        return 'black';
+        return themeColor('--status-idle', darkMode);
     }
 }
 
@@ -45,7 +45,7 @@ export function Target() {
 
     actdata.forEach((element, index) => {
         actNames.push((index+1) + ". " + element.activity_name);
-        actColors.push(getColor(element.activity_status, timeToMinutes(element.activity_start_time), timeToMinutes(element.activity_end_time), actStatus));
+        actColors.push(getColor(element.activity_status, timeToMinutes(element.activity_start_time), timeToMinutes(element.activity_end_time), actStatus, state.darkMode));
         actTime.push(timeToMinutes(element.activity_end_time) - timeToMinutes(element.activity_start_time));
         if(element.activity_status==1){
             count+=1;
@@ -53,7 +53,7 @@ export function Target() {
         let t1 = convertTimeToAmPm(element.activity_start_time);
         let t2 = convertTimeToAmPm(element.activity_end_time);
         timePeriod.push(`${t1} - ${t2}`);
-        element.activity_type=='c'? borderColors.push('black') : borderColors.push('teal')
+        element.activity_type=='c'? borderColors.push(themeColor('--status-idle', state.darkMode)) : borderColors.push(themeColor('--primary', state.darkMode))
     });
 
     async function alterData(){
@@ -91,7 +91,7 @@ export function Target() {
                 display: true,
                 position: 'bottom',
                 text: `${count}/${state.combinedActivityData.length} Completed`,
-                color: state.darkMode? 'white' : 'black',
+                color:themeColor('--text', state.darkMode),
                 font: {
                     size: 24,  
                     align: 'center',
@@ -103,14 +103,14 @@ export function Target() {
                 labels: {
                     generateLabels: function (chart) {
                         const labels = [
-                            { text: 'Completed', fillStyle: 'green', fontColor:state.darkMode? 'white' : 'rgb(48,48,48)', padding: 20, borderColor:'green'},
-                            { text: 'Skipped', fillStyle: 'red', fontColor:state.darkMode? 'white' : 'rgb(48,48,48)', padding: 20, borderColor:'red'},
-                            { text: 'Not Started Yet', fillStyle: 'black', fontColor:state.darkMode? 'white' : 'rgb(48,48,48)', padding: 20, borderColor:''},
-                            { text: 'In Progress', fillStyle: 'orange', fontColor:state.darkMode? 'white' : 'rgb(48,48,48)', padding: 20, borderColor:'orange'}
+                            { text: 'Completed', fillStyle: themeColor('--success', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor:themeColor('--success', state.darkMode)},
+                            { text: 'Skipped', fillStyle: themeColor('--danger', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor:themeColor('--danger', state.darkMode)},
+                            { text: 'Not Started Yet', fillStyle: themeColor('--status-idle', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor:''},
+                            { text: 'In Progress', fillStyle: themeColor('--warning', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor:themeColor('--warning', state.darkMode)}
                         ];
                         return labels;
                     },
-                    fontColor: 'white',
+                    fontColor: themeColor('--on-strong', state.darkMode),
                 }
             },
             tooltip: {
@@ -126,7 +126,7 @@ export function Target() {
         },
         elements: {
             arc: {
-                borderColor : state.darkMode? 'rgb(48, 48, 48)' : 'white'
+                borderColor : themeColor('--surface', state.darkMode)
             }
         },
     };
@@ -136,7 +136,7 @@ export function Target() {
         },[]);  
 
     if (loading) {
-        return <div className="loadingSpinner" ><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className="loadingSpinner" ><p className="loadingText" style={{color: 'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return (

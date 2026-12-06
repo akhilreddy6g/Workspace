@@ -4,7 +4,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend, Title } from 'chart.js';
 import { useContext, useEffect, useState} from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import { minutesToHours } from "../../Noncomponents";
-import { apiUrl } from "../../Noncomponents";
+import { apiUrl, themeColor } from "../../Noncomponents";
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 
 ChartJS.register(ArcElement, Tooltip, Legend, Title, ChartDataLabels);
@@ -22,7 +22,7 @@ export default function T1() {
     var maxmidPriorityTime = 0;
     var highPriorityTime = 0;
     var maxhighPriorityTime = 0;
-    const actColors = ['red', 'yellow', 'green'];
+    const actColors = [themeColor('--chart-high', state.darkMode), themeColor('--chart-mid', state.darkMode), themeColor('--chart-low', state.darkMode)];
 
     function alertMessage(message){
         takeAction({type:"changeFailedAction", payload:message});
@@ -107,13 +107,13 @@ export default function T1() {
                 labels: {
                     generateLabels: function () {
                         const labels = [
-                            { text: 'High', fillStyle: 'red', fontColor: state.darkMode ? 'white' : 'rgb(48,48,48)', padding: 20, borderColor: 'red' },
-                            { text: 'Mid', fillStyle: 'yellow', fontColor: state.darkMode ? 'white' : 'rgb(48,48,48)', padding: 20, borderColor: 'yellow' },
-                            { text: 'Low', fillStyle: 'green', fontColor: state.darkMode ? 'white' : 'rgb(48,48,48)', padding: 20, borderColor: 'green' }
+                            { text: 'High', fillStyle: themeColor('--chart-high', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-high', state.darkMode) },
+                            { text: 'Mid', fillStyle: themeColor('--chart-mid', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-mid', state.darkMode) },
+                            { text: 'Low', fillStyle: themeColor('--chart-low', state.darkMode), fontColor:themeColor('--text', state.darkMode), padding: 20, borderColor: themeColor('--chart-low', state.darkMode) }
                         ];
                         return labels;
                     },
-                    fontColor: 'white',
+                    fontColor: themeColor('--on-strong', state.darkMode),
                 }
             },
             tooltip: {
@@ -124,7 +124,7 @@ export default function T1() {
                 }
             },
             datalabels: {
-                color: 'black',
+                color: themeColor('--status-idle', state.darkMode),
                 font: {
                     size: 16,
                     weight: 'bold'
@@ -145,7 +145,7 @@ export default function T1() {
         },
         elements: {
             arc: {
-                borderColor: state.darkMode ? 'rgb(48, 48, 48)' : 'white'
+                borderColor: themeColor('--surface', state.darkMode)
             }
         }
     };
@@ -155,7 +155,7 @@ export default function T1() {
     }, [state.updateActivity]);
 
     if (loading) {
-        return <div className={`loadingSpinner ${state.fthState ? "scheduleDisclaimer1" : "scheduleDisclaimer2"}`} ><p className="loadingText" style={{color: state.darkMode? 'white' : 'black'}}>Loading, please wait...</p></div>;
+        return <div className={`loadingSpinner ${state.fthState ? "scheduleDisclaimer1" : "scheduleDisclaimer2"}`} ><p className="loadingText" style={{color: 'var(--text)'}}>Loading, please wait...</p></div>;
     }
 
     return (state.trend == "0" && (actData.length > 0 ? (

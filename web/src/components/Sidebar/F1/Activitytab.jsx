@@ -94,17 +94,17 @@ export default function Activitytab(props){
         if (item) {
             const parsedItem = JSON.parse(item);
             if (parsedItem.action === "complete") {
-                return 'green';
+                return 'var(--success)';
             } else if (parsedItem.action === "skip") {
-                return 'red';
+                return 'var(--danger)';
             }
         }
         if (props.status == "0") {
-            return 'red';
+            return 'var(--danger)';
         } else if (props.status == "1") {
-            return 'green';
+            return 'var(--success)';
         }
-        return 'orange';
+        return 'var(--warning)';
     };
 
     function imgOp(){
@@ -141,9 +141,9 @@ export default function Activitytab(props){
     return (<>
         <div className={`activityTab-${props.id} atab-${props.sno} ${selectInitialTab()} ${selectCurrentActivityTab()} activitiesInCurrentSchedule`} ref={buttonRef} onClick={()=>{selectActivityTab(props.sno)}}>
             <div className="csInfoContainer">
-                <p className="csInfo type" style={{backgroundColor: props.type=="d"? "teal" : "black"}}>{props.type=="d"? "Daily" : "Today"}</p>
+                <p className="csInfo type" style={{backgroundColor: props.type=="d"? 'var(--primary)' : 'var(--status-idle)'}}>{props.type=="d"? "Daily" : "Today"}</p>
                 <p className="sno" id={props.sno} style={{fontSize:"15px"}}>{props.sno}</p>
-                <p className="csInfo priority" style={{backgroundColor: props.type=="d"? "teal" : "black"}}>Priority: {props.priority}</p>
+                <p className="csInfo priority" style={{backgroundColor: props.type=="d"? 'var(--primary)' : 'var(--status-idle)'}}>Priority: {props.priority}</p>
             </div>
             <div className="activityName" >{props.activity}</div>
             <div className="timeAndStatus">
@@ -152,7 +152,7 @@ export default function Activitytab(props){
                     <div className="timeBar" onMouseOver={handleMouseEnter} onMouseLeave={handleMouseLeave}>
                         {hover && <p className="timeLeftContent"> {remTime} left</p>}
                     <div className="fillBar" style={{width: getBarWidth(progress), backgroundColor: getBackgroundColor()}}>
-                        {(progress>15 || sessionStorage.getItem(props.id)!=null || props.status!=null) && (!hover) && <div className="activityCurrentStatus" style={{backgroundColor:"white"}}> 
+                        {(progress>15 || sessionStorage.getItem(props.id)!=null || props.status!=null) && (!hover) && <div className="activityCurrentStatus" style={{backgroundColor:'var(--on-strong)'}}> 
                         {(props.status!=null || sessionStorage.getItem(props.id)) && <img className="activityStatusImg" src={imgOp()} alt="activityStatus" /> }</div>}
                     </div>
                 </div>

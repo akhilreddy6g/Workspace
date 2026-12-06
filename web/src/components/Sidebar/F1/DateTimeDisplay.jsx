@@ -24,10 +24,10 @@ const DateTimeDisplay = () => {
   return (
     <div className="dateTimeDisplay">
       <div className="dtdSubContainer">
-      <Typography sx={{color:"orange", display: "flex",justifyContent: "center", fontFamily:"Cambria, Cochin, Georgia, Times, 'Times New Roman', serif", textShadow:"0 0 5px black"}} variant="h3">
+      <Typography sx={{color:'var(--clock)', display: "flex",justifyContent: "center", fontFamily:"Cambria, Cochin, Georgia, Times, 'Times New Roman', serif", textShadow:"none"}} variant="h3">
         {currentDateTime.toLocaleTimeString()} 
       </Typography>
-      <Typography sx={{color:"orange", display: "flex",justifyContent: "center", fontFamily:"Cambria, Cochin, Georgia, Times, 'Times New Roman', serif",  textShadow:"0 0 5px black"}} variant="h5">
+      <Typography sx={{color:'var(--clock)', display: "flex",justifyContent: "center", fontFamily:"Cambria, Cochin, Georgia, Times, 'Times New Roman', serif",  textShadow:"none"}} variant="h5">
         {`${currentDateTime.toLocaleDateString()}, ${getDayOfWeek(currentDateTime.getDay())}`} 
       </Typography>
       </div>

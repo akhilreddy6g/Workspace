@@ -349,38 +349,38 @@ export default function Activityframe(props) {
       <div className={`activityFrame ${state.darkMode? "scheduleDark" :"scheduleNormal"}`} style={{top: props.top!=null && props.top}} id={props.id}>
           <div className={`activityTitle  ${state.darkMode? "activityFrameDark" : "activityFrameNormal"}`} style={{borderTop:"0"}}>{(props.flag? state.csActivityIndex : state.qsActivityIndex)+1}. {props.activity}</div>
           <div className="csButtonsFrame">
-            <div className="viewContent" style={{display:error && "flex", justifyContent:error && "center", alignItems:error && "center" || notesFlag && "center", border: notesFlag && editStatus ? "1px solid orange" : state.darkMode? "1px solid white" : "1px solid black", boxShadow: notesFlag && editStatus && "0 0 3px orange", borderRadius:"10px"}}>
-              {notesFlag && <p contentEditable={editStatus? true : false} style={{width:"100%", height:"100%", overflow:"scroll", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif", color: state.darkMode? 'white' : "black", textAlign:"justify", padding:"10px", outline: "none"}} onInput={handleNotesChange}>{props.writtenNotes}</p>}
-              {notesFlag && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"} noteseditButton`} style={{backgroundColor: editStatus? "green" :  "orange", width:"98%", marginBottom:"10px"}} onClick={handleNotesEdit}>{editStatus? "Save" : props.writtenNotes || notesContent ? "Edit" : "Write"}</button>}
-            {error && <p style={{ color: "orangered", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif" }}>{error}</p>}
+            <div className="viewContent" style={{display:error && "flex", justifyContent:error && "center", alignItems:error && "center" || notesFlag && "center", border: notesFlag && editStatus ? "1px solid var(--warning)" : '1px solid var(--border)', boxShadow: notesFlag && editStatus && "0 0 3px var(--warning)", borderRadius:"10px"}}>
+              {notesFlag && <p contentEditable={editStatus? true : false} style={{width:"100%", height:"100%", overflow:"scroll", fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif", color:'var(--text)', textAlign:"justify", padding:"10px", outline: "none"}} onInput={handleNotesChange}>{props.writtenNotes}</p>}
+              {notesFlag && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"} noteseditButton`} style={{backgroundColor: editStatus? 'var(--success)' :  'var(--warning)', width:"98%", marginBottom:"10px"}} onClick={handleNotesEdit}>{editStatus? "Save" : props.writtenNotes || notesContent ? "Edit" : "Write"}</button>}
+            {error && <p style={{ color: 'var(--danger-muted)', fontSize: "15px", fontFamily: "Cambria, Cochin, Georgia, 'Times New Roman', serif" }}>{error}</p>}
             {preview && file && (
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
                     {file.type.startsWith("image/") && (
                         <img
                             src={preview}
                             alt="Preview"
-                            style={{ maxWidth: "67vw", width:"fit-content", height:"fit-content",  maxHeight: "100vh", border: "1px solid black" }}
+                            style={{ maxWidth: "67vw", width:"fit-content", height:"fit-content",  maxHeight: "100vh", border: "1px solid var(--border-strong)" }}
                         />
                     )}
                     {file.type.startsWith("video/") && (
                         <video
                             src={preview}
                             controls
-                            style={{  maxWidth: "67vw", width:"fit-content", height:"fit-content",  maxHeight: "100vh", border: "1px solid black" }}
+                            style={{  maxWidth: "67vw", width:"fit-content", height:"fit-content",  maxHeight: "100vh", border: "1px solid var(--border-strong)" }}
                         />
                     )}
                     {file.type.startsWith("audio/") && (
-                        <audio src={preview} controls style={{  maxWidth: "67vw", width:"fit-content", height: "auto", border: "1px solid black" }} />
+                        <audio src={preview} controls style={{  maxWidth: "67vw", width:"fit-content", height: "auto", border: "1px solid var(--border-strong)" }} />
                     )}
                     {file.type === "application/pdf" && (
                         <embed
                             src={preview}
                             type="application/pdf"
-                            style={{   width: "67vw", height: "100vh", border: "1px solid black" }}
+                            style={{   width: "67vw", height: "100vh", border: "1px solid var(--border-strong)" }}
                         />
                     )}
                     {file.type === "text/plain" && (
-                        <div style={{ width: "67vw", height: "100vh", overflowY: "scroll", border: "1px solid black", padding: "10px" }}>
+                        <div style={{ width: "67vw", height: "100vh", overflowY: "scroll", border: "1px solid var(--border-strong)", padding: "10px" }}>
                             <p>Text File Content:</p>
                             <pre>{previewContent}</pre>
                         </div>
@@ -393,38 +393,38 @@ export default function Activityframe(props) {
               onClick={(e)=>{skipActivity(e, props.id, props.type, props.status)}} 
               disabled={props.status==0 || props.status ==1 || sessionStorage.getItem(props.id)!==null && (JSON.parse(sessionStorage.getItem(props.id)).action=="skip" ||  JSON.parse(sessionStorage.getItem(props.id)).action=="complete")} 
               ref={skipRef} 
-              style={{backgroundColor: props.status==0 || props.status ==1 || sessionStorage.getItem(props.id)!==null && (JSON.parse(sessionStorage.getItem(props.id)).action=="skip" ||  JSON.parse(sessionStorage.getItem(props.id)).action=="complete")? "orangered" : "red"}}>
+              style={{backgroundColor: props.status==0 || props.status ==1 || sessionStorage.getItem(props.id)!==null && (JSON.parse(sessionStorage.getItem(props.id)).action=="skip" ||  JSON.parse(sessionStorage.getItem(props.id)).action=="complete")? 'var(--danger-muted)' : 'var(--danger)'}}>
                 Skip
             </button>
             <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} 
               onClick={(e)=>{completeActivity(e, props.id, props.type, props.status)}} 
               disabled={props.status==1 || sessionStorage.getItem(props.id) && JSON.parse(sessionStorage.getItem(props.id)).action=="complete"} 
               ref={completeRef} 
-              style={{backgroundColor: props.status==1 || sessionStorage.getItem(props.id) && JSON.parse(sessionStorage.getItem(props.id)).action=="complete" ? "darkgreen" : "green"}}>
+              style={{backgroundColor: props.status==1 || sessionStorage.getItem(props.id) && JSON.parse(sessionStorage.getItem(props.id)).action=="complete" ? 'var(--success-strong)' : 'var(--success)'}}>
               Complete
             </button>
-            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:"orange"}} onClick={(event)=>{deleteActivity(event, props.id, props.type)}}>Delete</button>
-            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:"orange"}} onClick={()=>{setNotesMode()}}>Notes</button>
+            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:'var(--warning)'}} onClick={(event)=>{deleteActivity(event, props.id, props.type)}}>Delete</button>
+            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:'var(--warning)'}} onClick={()=>{setNotesMode()}}>Notes</button>
             <div className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`}>
               {(!notesFlag || preview || !previewRef.current) && <label htmlFor="file-upload" 
                 className={`csButtons ${state.darkMode ? "soloActivityBarDark" : "soloActivityBarNormal"}`} 
-                style={{backgroundColor: "teal", borderRadius: "10px", cursor: "pointer", textAlign: "center", padding: "4px 6px", fontWeight: "normal", marginBottom:"0"}}>
+                style={{backgroundColor: 'var(--primary)', borderRadius: "10px", cursor: "pointer", textAlign: "center", padding: "4px 6px", fontWeight: "normal", marginBottom:"0"}}>
                 Upload
               </label>}
              {(!notesFlag || preview || !previewRef.current) && <input id="file-upload" type="file"accept="application/pdf, image/*, text/plain, application/vnd.openxmlformats-officedocument.wordprocessingml.document, video/mp4" style={{ display: "none" }} onChange={handleFileChange} />}
-             {notesFlag && previewRef.current && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:"teal"}} onClick={reassignPreview}>{previewRef.current? "View File" : "Upload"}</button>}
+             {notesFlag && previewRef.current && <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor:'var(--primary)'}} onClick={reassignPreview}>{previewRef.current? "View File" : "Upload"}</button>}
             </div>
-            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor: previewRef.current? "red" :  "teal"}} onClick={handleRemoveFile} disabled={preview==null}>Remove File</button>
+            <button className={`csButtons ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`} style={{backgroundColor: previewRef.current? 'var(--danger)' :  'var(--primary)'}} onClick={handleRemoveFile} disabled={preview==null}>Remove File</button>
             <div className={`activityDescription  ${state.darkMode? "soloActivityBarDark" : "soloActivityBarNormal"}`}>
-              <div className={`activityDescrHeading`} style={{borderBottom: state.darkMode? "0.2px solid white": "0.2px solid black"}}>Description</div>
+              <div className={`activityDescrHeading`} style={{borderBottom: '0.2px solid var(--border)'}}>Description</div>
               <p className="notes">{props.notes}</p></div>
             </div>
           </div>
       </div> 
       <div className="buttonContainer">
       <div className="moveButtons">
-        <button className="prevActivity" onClick={(e)=>{changeIndex(e, -1)}} disabled={(props.flag? state.csActivityIndex : state.qsActivityIndex)==0} >{"<"}</button>
-        <button className="nextActivity" onClick={(e)=>{changeIndex(e, 1)}} disabled={(props.flag? state.csActivityIndex : state.qsActivityIndex)==(props.flag? state.combinedActivityData: state.qsCombinedSubActivityData).length-1}>{">"}</button>
+        <button className="prevActivity navArrow" aria-label="Previous activity" title="Previous activity" onClick={(e)=>{changeIndex(e, -1)}} disabled={(props.flag? state.csActivityIndex : state.qsActivityIndex)==0}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
+        <button className="nextActivity navArrow" onClick={(e)=>{changeIndex(e, 1)}} disabled={(props.flag? state.csActivityIndex : state.qsActivityIndex)==(props.flag? state.combinedActivityData: state.qsCombinedSubActivityData).length-1} aria-label="Next activity" title="Next activity"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
       </div>
       </div>
       </>
