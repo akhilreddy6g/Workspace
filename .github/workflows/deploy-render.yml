@@ -37,24 +37,24 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Normalize GHCR image names
+      - name: Normalize GHCR image name
         id: image
         shell: bash
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           repository="${GITHUB_REPOSITORY#*/}"
           repository="${repository,,}"
-          echo "web=ghcr.io/${owner}/${repository}-web" >> "$GITHUB_OUTPUT"
           echo "backend=ghcr.io/${owner}/${repository}-backend" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy web image
+      # The web app is a Render static site: Render builds it from the repo,
+      # so the hook is called without an image URL.
+      - name: Deploy web static site
         if: inputs.deploy_web
         env:
           HOOK: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}
-          IMAGE: ${{ steps.image.outputs.web }}:${{ inputs.sha }}
         run: |
           test -n "$HOOK" || { echo "RENDER_FRONTEND_DEPLOY_HOOK is not configured."; exit 1; }
-          curl --fail --silent --show-error --get "$HOOK" --data-urlencode "imgURL=$IMAGE"
+          curl --fail --silent --show-error -X POST "$HOOK"
 
       - name: Deploy backend image
         if: inputs.deploy_backend

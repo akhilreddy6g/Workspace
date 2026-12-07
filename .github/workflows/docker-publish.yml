@@ -115,7 +115,6 @@ jobs:
     uses: ./.github/workflows/deploy-render.yml
     with:
       sha: ${{ github.sha }}
-      # deploy_web: ${{ needs.changes.outputs.web == 'true' }}
-      deploy_web: false
+      deploy_web: ${{ needs.changes.outputs.web == 'true' }}
       deploy_backend: ${{ needs.changes.outputs.backend == 'true' }}
     secrets: inherit
