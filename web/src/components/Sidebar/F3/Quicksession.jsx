@@ -40,13 +40,13 @@ export default function Quicksession(){
     </div>}
 
     {state.qsCombinedSubActivityData && state.qsCombinedSubActivityData.length<1 && state.qsession && state.qsession[0] && state.qsession[0] !== null && <div className="scheduleDisclaimer">
-        <p className="scheduleContext">No activities scheduled in the session!</p>
+        <p className="scheduleContext">No activities start during this session.</p>
     </div>}
 
     {((state.qsCombinedSubActivityData && state.qsCombinedSubActivityData.length>0) || (state.qsession && state.qsession[0] && state.qsession[0] !== null)) && <Qsession></Qsession>}
         
     {state.qastate &&
-    <Formmodal title="Set up a quick session" subtitle="One focused session, followed by a break." onClose={() => {takeAction({type:"changeQuickSessState"});}} width="460px">
+    <Formmodal title="Set up a quick session" subtitle="Pick one block of time to focus on. Activities that start inside it, including right at the start time, show up here. The break is taken from the end." onClose={() => {takeAction({type:"changeQuickSessState"});}} width="460px">
         <Quicksessionsetup></Quicksessionsetup>
     </Formmodal>}
     <div className="currentActivities" style={{top:"93.3vh"}}>

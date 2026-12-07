@@ -74,7 +74,8 @@ export default function Activityframe(props) {
 
   async function updateActivityStatus(event, id, type, status, newStatus, actionType) {
     event.preventDefault();
-    takeAction({ type: "changeCurrentAction", payload: actionType + ` the activity`});
+    const wasSkipped = status == 0 || (sessionStorage.getItem(id) && JSON.parse(sessionStorage.getItem(id)).action == "skip");
+    takeAction({ type: "changeCurrentAction", payload: actionType === "complete" && wasSkipped ? "mark this skipped activity as complete" : actionType + ` the activity`});
     if ((actionType === "skip" && (status === null)) || 
         (actionType === "complete" && status !== 1)) {
         try {
@@ -366,6 +367,13 @@ export default function Activityframe(props) {
     setNotesContent('');
   }, [props.id]);
 
+  // Button tooltips: a skipped activity can still be completed (e.g. you did it later), a completed one is final.
+  const savedAction = sessionStorage.getItem(props.id) ? JSON.parse(sessionStorage.getItem(props.id)).action : null;
+  const isCompleted = props.status == 1 || savedAction == "complete";
+  const isSkipped = !isCompleted && (props.status == 0 || savedAction == "skip");
+  const skipTitle = isCompleted ? "Already completed" : isSkipped ? "Already skipped" : "Skip this activity";
+  const completeTitle = isCompleted ? "Already completed" : isSkipped ? "Skipped, but you can still mark it complete if you did it later" : "Mark this activity complete";
+
   return (<> 
       <div className={`activityFrame ${state.darkMode? "scheduleDark" :"scheduleNormal"}`} style={{top: props.top!=null && props.top}} id={props.id}>
           <div className={`activityTitle  ${state.darkMode? "activityFrameDark" : "activityFrameNormal"}`} style={{borderTop:"0"}}>{(props.flag? state.csActivityIndex : state.qsActivityIndex)+1}. {props.activity}</div>
@@ -414,6 +422,7 @@ export default function Activityframe(props) {
               onClick={(e)=>{skipActivity(e, props.id, props.type, props.status)}} 
               disabled={props.status==0 || props.status ==1 || sessionStorage.getItem(props.id)!==null && (JSON.parse(sessionStorage.getItem(props.id)).action=="skip" ||  JSON.parse(sessionStorage.getItem(props.id)).action=="complete")} 
               ref={skipRef} 
+              title={skipTitle}
               style={{backgroundColor: props.status==0 || props.status ==1 || sessionStorage.getItem(props.id)!==null && (JSON.parse(sessionStorage.getItem(props.id)).action=="skip" ||  JSON.parse(sessionStorage.getItem(props.id)).action=="complete")? 'var(--danger-muted)' : 'var(--danger)'}}>
                 Skip
             </button>
@@ -421,6 +430,7 @@ export default function Activityframe(props) {
               onClick={(e)=>{completeActivity(e, props.id, props.type, props.status)}} 
               disabled={props.status==1 || sessionStorage.getItem(props.id) && JSON.parse(sessionStorage.getItem(props.id)).action=="complete"} 
               ref={completeRef} 
+              title={completeTitle}
               style={{backgroundColor: props.status==1 || sessionStorage.getItem(props.id) && JSON.parse(sessionStorage.getItem(props.id)).action=="complete" ? 'var(--success-strong)' : 'var(--success)'}}>
               Complete
             </button>

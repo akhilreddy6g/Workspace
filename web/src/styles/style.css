@@ -6,6 +6,7 @@ html{
 }
 
 body{
+    margin: 0; /* the browser's default 8px margin pushed every full-width (100vw) area 8px right of center */
     position: relative;
     z-index: 5;
     color: var(--text);
@@ -2087,7 +2088,7 @@ table, th, td {
 /* Plan Ahead Start */
 
 .planAhead{
-    width: 100vw;
+    width: calc(100vw - 10px); /* plus its 5px side padding = exactly the screen width, so the date cards stay centered */
     height: 95px;
     position: fixed;
     top: 76px;
@@ -3122,7 +3123,7 @@ div.csButtons{
 
 .tableEmpty{
     box-sizing: border-box;
-    width: 80vw;
+    width: calc(80vw + 2px);
     margin: 8px 0 0;
     padding: 18px;
     border: 1px dashed var(--border-strong);
@@ -3157,6 +3158,7 @@ div.csButtons{
 }
 
 .trendCard{
+    box-sizing: border-box;
     width: min(1100px, 94vw);
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -3255,6 +3257,7 @@ div.csButtons{
 
 /* Small boxes: long text ends in "..." and the full text shows in a tooltip (title attribute) */
 .weekTabs .paTab{
+    flex-shrink: 0; /* with overflow hidden, flex would otherwise squash the text lines */
     max-width: 100%;
     padding: 0 8px;
     box-sizing: border-box;
@@ -3303,12 +3306,238 @@ div.csButtons{
     scrollbar-gutter: stable both-edges;
 }
 
-/* Plan Ahead's header sits inside .planAhead (padded, wrapping flex row), which pushed it right of the rows.
-   Pin it to the same left edge the rows use: 8px body margin + 10vw side space - 1px border. */
 /* Center the fixed table headers on the screen (Daily Activities, Plan Ahead) */
 .dailyActivity{
     left: 0;
     right: 0;
     margin-left: auto;
     margin-right: auto;
+}
+/* Small "i" marker for headers that have an explanatory tooltip */
+.infoDot{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-left: 4px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 10px;
+    font-style: italic;
+    font-family: Georgia, serif;
+    cursor: help;
+    vertical-align: middle;
+}
+
+.abs[title]{
+    cursor: help;
+}
+
+/* Sidebar: one-line description under each feature name */
+.feature{
+    height: auto;
+    min-height: 50px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    box-sizing: border-box;
+}
+
+.featureText{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.featureText .featureTitle{
+    margin: 0;
+}
+
+.featureDescription{
+    margin: 0;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.3;
+    color: var(--text-muted);
+}
+
+/* Settings page */
+.settingsPage{
+    position: fixed;
+    top: 85px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px 32px;
+}
+
+.settingsCard{
+    box-sizing: border-box;
+    width: min(720px, 94vw);
+    height: fit-content;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 20px 24px 8px;
+    color: var(--text);
+}
+
+.settingsTitle{
+    margin: 0;
+    font-family: Cambria, Cochin, Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.settingsCaption{
+    margin: 4px 0 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.settingsRow{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+}
+
+.settingsLabel{
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: Cambria, Cochin, Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.settingsHint{
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 42ch;
+}
+
+.settingsSegment{
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.settingsSegment button{
+    all: unset;
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--text);
+    transition: background-color 150ms ease;
+}
+
+.settingsSegment button + button{
+    border-left: 1px solid var(--border-strong);
+}
+
+.settingsSegment button:hover:not(.selected){
+    background-color: var(--hover);
+}
+
+.settingsSegment button.selected{
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.settingsSegment button:focus-visible{
+    box-shadow: inset 0 0 0 3px var(--focus-ring);
+}
+
+.settingsBreak{
+    width: 130px;
+}
+
+/* Start/End columns (desktop and tablet only; phones keep their existing layout):
+   wide enough for the longest 12-hour time ("10:45 AM") in the table font.
+   Headers (.dailyActivity, .missedActivity) and rows (.soloActivityBar) share the same column
+   order: 3rd = Start, 4th = End. The Activity column gives up exactly the space they gain. */
+@media (min-width: 671px){
+    .dailyActivity > .activityBar:nth-child(3),
+    .dailyActivity > .activityBar:nth-child(4),
+    .missedActivity > .activityBar:nth-child(3),
+    .missedActivity > .activityBar:nth-child(4),
+    .soloActivityBar > .activity:nth-child(3),
+    .soloActivityBar > .activity:nth-child(4){
+        width: 92px;
+        flex-shrink: 0;
+    }
+
+    .dailyActivity > .aba,
+    .missedActivity > .aba,
+    .soloActivityBar > .aba{
+        width: calc(30vw - 2 * (92px - 5vw)); /* was 30vw; minus what the two time columns gained */
+        flex-shrink: 0;
+    }
+}
+
+/* Table header must stay one line tall, or it runs into the first row (seen on iPad).
+   On narrower screens drop the visual "i" marker; the Status tooltip still works. */
+.dailyActivity .abs{
+    white-space: nowrap;
+}
+
+@media (max-width: 1279px){
+    .dailyActivity .abs .infoDot{
+        display: none;
+    }
+}
+
+/* A clear gap between the fixed table header and the first row */
+.dailyActivityContainer,
+.activityContainer{
+    margin-top: 139px;   /* header: top 85px + about 42px tall, then a 12px gap */
+}
+
+/* Profile picture: a button that opens the user page */
+.userPicButton{
+    all: unset;
+    cursor: pointer;
+    border-radius: 50%;
+    display: inline-flex;
+    margin-top: 25px;
+    transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+.userPicButton .userPic{
+    margin-top: 0;
+}
+
+.userPicButton:hover,
+.userPicButton:focus-visible,
+.userPicButtonActive{
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.userPicButton:hover{
+    transform: scale(1.05);
+}
+
+/* User page: email at the top */
+.settingsEyebrow{
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.settingsEmail{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

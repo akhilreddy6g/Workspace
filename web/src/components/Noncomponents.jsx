@@ -27,8 +27,33 @@ export function dayStatus(){
     }
   }
 
+// User settings (Settings page), kept in this browser's localStorage.
+// timeFormat: "12" or "24"; theme: "auto" (night from 7 PM to 6 AM), "light" or "dark"; breakLength: minutes.
+export const defaultSettings = { timeFormat: "12", theme: "auto", breakLength: 5 };
+export function getSettings() {
+  try {
+    return { ...defaultSettings, ...(JSON.parse(localStorage.getItem('workspaceSettings')) || {}) };
+  } catch (error) {
+    return { ...defaultSettings };
+  }
+}
+export function saveSettings(settings) {
+  localStorage.setItem('workspaceSettings', JSON.stringify(settings));
+}
+// Initial day/night mode from the theme setting
+export function initialDarkMode() {
+  const theme = getSettings().theme;
+  if (theme === "dark") return true;
+  if (theme === "light") return false;
+  return dayStatus();
+}
+
+// Formats "HH:MM" (or "HH:MM:SS") for display, in 12-hour or 24-hour time per the user's setting.
 export function convertTimeToAmPm(time24hr) {
   let [hours, minutes] = time24hr.split(':').map(Number);
+  if (getSettings().timeFormat === "24") {
+    return `${String(hours).padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  }
   let period = hours < 12 ? 'AM' : 'PM';
   if (hours === 0) {
       hours = 12; 

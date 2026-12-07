@@ -1079,8 +1079,9 @@ app.get("/session-data/:email", verifyToken, async (req, res) => {
             }
             const { session_start_time: ast, session_end_time: aet } = session.rows[0];
             const data = await db.query(
-                "SELECT * FROM daily_activities WHERE user_email = $1 AND activity_start_time > $2 AND activity_start_time < $3 " +
-                "UNION SELECT * FROM current_day_activities WHERE user_email = $1 AND activity_start_time > $2 AND activity_start_time < $3 " +
+                // >= so an activity that starts exactly when the session starts is included
+                "SELECT * FROM daily_activities WHERE user_email = $1 AND activity_start_time >= $2 AND activity_start_time < $3 " +
+                "UNION SELECT * FROM current_day_activities WHERE user_email = $1 AND activity_start_time >= $2 AND activity_start_time < $3 " +
                 "ORDER BY activity_start_time",
                 [email, ast, aet]
             );

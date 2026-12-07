@@ -2,6 +2,7 @@ import React, { useContext, useRef, useState } from 'react';
 import featuresTabHook from "../../Noncomponents";
 import Activityform from '../../Forms/Activityform';
 import { apiUrl } from '../../Noncomponents';
+import { convertTimeToAmPm } from "../../Noncomponents";
 
 export default function Activity(props) {
   const { state, takeAction } = useContext(featuresTabHook);
@@ -104,20 +105,28 @@ export default function Activity(props) {
     return 'var(--surface-accent)'
 };
 
+  // Tooltip text for the status bar, matching getBackgroundColor()
+  const statusLabel = () => {
+    const color = getBackgroundColor();
+    if (color === 'var(--success)') return 'Completed today';
+    if (color === 'var(--danger)') return 'Skipped or missed today';
+    return 'Not done yet today';
+  };
+
   return (<>
     {editForm}
     <div className={`soloActivityBar ${state.darkMode ? "soloActivityBarDark" : "soloActivityBarNormal"}`} id={`activity-${props.id}`} ref={activityRef}>
       <div className="activity abid" id="actNo"> <p className="activityContent">{props.sno}</p></div>
       <div className="activity aba" id="actName"> <p className="activityContent editable" id='specialElement'>{props.activity}</p> </div>
-      <div className="activity ab" id="actStart"> <p className="activityContent editable">{props.startTime}</p> </div>
-      <div className="activity ab" id="actEnd"> <p className="activityContent editable">{props.endTime}</p> </div>
+      <div className="activity ab" id="actStart"> <p className="activityContent editable">{convertTimeToAmPm(props.startTime)}</p> </div>
+      <div className="activity ab" id="actEnd"> <p className="activityContent editable">{convertTimeToAmPm(props.endTime)}</p> </div>
       <div className="activity ab" id="actPriority"> <p className="activityContent editable">{props.priority}</p> </div>
-      <div className="activity ab abstatus"> <div className="activityStatus" style={{backgroundColor:getBackgroundColor()}} ></div></div>
-      <button className="modifyIcon" id="editButton" title="Edit activity" onClick={openEditForm}>
-        <img id="editButtonImg" className="asset" src="./assets/edit.svg" alt="edit"/>
+      <div className="activity ab abstatus"> <div className="activityStatus" style={{backgroundColor:getBackgroundColor()}} title={statusLabel()} aria-label={statusLabel()}></div></div>
+      <button className="modifyIcon" id="editButton" title="Edit activity" aria-label="Edit activity" onClick={openEditForm}>
+        <img id="editButtonImg" className="asset" src="./assets/edit.svg" alt=""/>
       </button>
-      <button type="button" className="modifyIcon" id="deleteButton" onClick={(event) => deleteActivity(event, props.id)}>
-        <img id="deleteButtonImg" className="asset" src="./assets/trash.svg" alt="delete"/>
+      <button type="button" className="modifyIcon" id="deleteButton" title="Delete activity" aria-label="Delete activity" onClick={(event) => deleteActivity(event, props.id)}>
+        <img id="deleteButtonImg" className="asset" src="./assets/trash.svg" alt=""/>
       </button>
     </div>
   </>);

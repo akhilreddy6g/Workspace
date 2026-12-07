@@ -4,6 +4,7 @@ import axios from "axios";
 import { timeToMinutes } from "../../Noncomponents";
 import { apiUrl } from "../../Noncomponents";
 import Activityform from "../../Forms/Activityform";
+import { convertTimeToAmPm } from "../../Noncomponents";
 
 export default function Missedactivities(props){
   const {state, takeAction} = useContext(featuresTabHook);
@@ -126,17 +127,17 @@ export default function Missedactivities(props){
   <div className={`soloActivityBar ${state.darkMode ? "soloActivityBarDark" : "soloActivityBarNormal"}`} id={`activity-${props.id}`} ref={activityRef}>
   <div className="activity abid" id="actNo"> <p className="activityContent">{props.sno}</p></div>
   <div className="activity aba" id="actName"> <p className="activityContent editable" id="specialElement">{props.activity}</p> </div>
-  <div className="activity ab" id="actStart"> <p className="activityContent editable">{props.startTime}</p> </div>
-  <div className="activity ab" id="actEnd"> <p className="activityContent editable">{props.endTime}</p> </div>
+  <div className="activity ab" id="actStart"> <p className="activityContent editable">{convertTimeToAmPm(props.startTime)}</p> </div>
+  <div className="activity ab" id="actEnd"> <p className="activityContent editable">{convertTimeToAmPm(props.endTime)}</p> </div>
   <div className="activity ab" id="actPriority"> <p className="activityContent editable">{props.priority}</p> </div>
-  <button className="modifyIcon" id="editButton" title="Edit activity" onClick={openEditForm}>
-    <img id="editButtonImg" className="asset" src="./assets/edit.svg" alt="edit"/>
+  <button className="modifyIcon" id="editButton" title="Edit activity" aria-label="Edit activity" onClick={openEditForm}>
+    <img id="editButtonImg" className="asset" src="./assets/edit.svg" alt=""/>
   </button>
-  <button type="button" className="modifyIcon" id="deleteButton" onClick={(event)=>{deleteActivity(event, props.id)}}>
-    <img id="deleteButtonImg" className="asset" src="./assets/trash.svg" alt="delete"/>
+  <button type="button" className="modifyIcon" id="deleteButton" title="Delete activity" aria-label="Delete activity" onClick={(event)=>{deleteActivity(event, props.id)}}>
+    <img id="deleteButtonImg" className="asset" src="./assets/trash.svg" alt=""/>
   </button>
-  <button className="modifyIcon" id="addButton" onClick={(event)=>{addActivityBack(event, props.id)}}>
-    <img id="editButtonImg" className="asset" src="./assets/plus.svg" alt="edit"/>
+  <button className="modifyIcon" id="addButton" title="Add to today's schedule" aria-label="Add to today's schedule" onClick={(event)=>{addActivityBack(event, props.id)}}>
+    <img id="editButtonImg" className="asset" src="./assets/plus.svg" alt=""/>
   </button>
   </div>
   </>

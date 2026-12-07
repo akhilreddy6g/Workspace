@@ -8,7 +8,8 @@ Feature.propTypes = {
     id: PropTypes.string.isRequired,
     show: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
-    path: PropTypes.string.isRequired
+    path: PropTypes.string.isRequired,
+    description: PropTypes.string
 };
 
 export default function Feature(props) {
@@ -26,10 +27,8 @@ export default function Feature(props) {
             name={props.featureName} 
             id={"feature" + props.id} 
             className={`feature ${state.darkMode && "featuredarkMode"} ${isSelected}`} 
+            title={props.description}
             onClick={() => {
-                if(state.fthState){
-                    takeAction({type: "changeFthState"})
-                }
                 handleNavigation();
                 switch (props.show) {
                     case "cs":
@@ -43,7 +42,10 @@ export default function Feature(props) {
                 }
             }}
         >
-            <p className="featureTitle">{props.title}</p>
+            <div className="featureText">
+                <p className="featureTitle">{props.title}</p>
+                {/* {props.description && <p className="featureDescription">{props.description}</p>} */}
+            </div>
         </div>
     );
 }

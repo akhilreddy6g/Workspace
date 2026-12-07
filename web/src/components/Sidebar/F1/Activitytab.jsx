@@ -141,7 +141,7 @@ export default function Activitytab(props){
     return (<>
         <div className={`activityTab-${props.id} atab-${props.sno} ${selectInitialTab()} ${selectCurrentActivityTab()} activitiesInCurrentSchedule`} ref={buttonRef} onClick={()=>{selectActivityTab(props.sno)}}>
             <div className="csInfoContainer">
-                <p className="csInfo type" style={{backgroundColor: props.type=="d"? 'var(--primary)' : 'var(--status-idle)'}}>{props.type=="d"? "Daily" : "Today"}</p>
+                <p className="csInfo type" style={{backgroundColor: props.type=="d"? 'var(--primary)' : 'var(--status-idle)'}} title={props.type=="d"? "Daily: repeats every day (from Daily Activities)" : "Today: added for today only"}>{props.type=="d"? "Daily" : "Today"}</p>
                 <p className="sno" id={props.sno} style={{fontSize:"15px"}}>{props.sno}</p>
                 <p className="csInfo priority" style={{backgroundColor: props.type=="d"? 'var(--primary)' : 'var(--status-idle)'}}>Priority: {props.priority}</p>
             </div>

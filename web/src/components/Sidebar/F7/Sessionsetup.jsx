@@ -102,7 +102,7 @@ export default function Sessionsetup(){
             <div className="formField">
                 <label className="formLabel" htmlFor="sessBreakTime">Break length <span className="formRequired">*</span></label>
                 <div className="formInputSuffix">
-                    <input className="formInput" required type="number" min={2} name="breakTime" id="sessBreakTime" placeholder="e.g. 5"/>
+                    <input className="formInput" required type="number" min={2} name="breakTime" id="sessBreakTime" placeholder="e.g. 5" defaultValue={state.settings?.breakLength}/>
                     <span className="formSuffix">min</span>
                 </div>
             </div>

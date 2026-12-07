@@ -1,7 +1,7 @@
 import {useReducer, useLayoutEffect, useEffect} from 'react';
 import Header from './src/components/Header/Header';
 import Features from './src/components/Sidebar/Features';
-import featuresTabHook,{dayStatus} from './src/components/Noncomponents';
+import featuresTabHook,{initialDarkMode, getSettings} from './src/components/Noncomponents';
 import Approuter from './src/components/Sidebar/Approuter';
 import Disclaimersetup from './src/components/Disclaimersetup';
 import { futureDate } from './src/components/Noncomponents';
@@ -12,10 +12,12 @@ import { useNavigate, useLocation } from 'react-router-dom';
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
-  const paths = ['/current-schedule', '/daily-activities', '/quick-session', '/trends-and-progress', '/missed-activities', '/plan-ahead', '/set-your-day', '/target']
+  const paths = ['/current-schedule', '/daily-activities', '/quick-session', '/trends-and-progress', '/missed-activities', '/plan-ahead', '/set-your-day', '/target', '/user']
   function changeStateInfo(state, action){
     switch (action.type) {
       case "changeFthState":
+        // Remember the user's choice so the sidebar stays the way they left it
+        localStorage.setItem('sidebarOpen', JSON.stringify(!state.fthState));
         return {
           ...state,
           fthState: !state.fthState,
@@ -42,6 +44,16 @@ export default function App() {
         return {
           ...state,
           darkMode: !state.darkMode,
+        };
+      case "setDarkMode":
+        return {
+          ...state,
+          darkMode: action.payload,
+        };
+      case "changeSettings":
+        return {
+          ...state,
+          settings: action.payload,
         };
       case "changeScheduleState":
         return {
@@ -455,9 +467,10 @@ export default function App() {
   };
 
   const [state, takeAction] = useReducer(changeStateInfo, {
-    fthState:false, 
+    fthState: localStorage.getItem('sidebarOpen') !== null ? JSON.parse(localStorage.getItem('sidebarOpen')) : window.innerWidth >= 768, // open by default (except on phones)
     stdState:false, 
-    darkMode: dayStatus(), 
+    darkMode: initialDarkMode(), 
+    settings: getSettings(),
     schedulestate: false, 
     addCurrentDayActivity: false,
     csActivityIndex: null,

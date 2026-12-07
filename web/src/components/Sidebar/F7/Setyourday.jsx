@@ -136,7 +136,7 @@ export default function Setyourday(){
     </div>
     </div>
      {state.stdState &&
-        <Formmodal title="Set up sessions" subtitle="Split your time into focused sessions with breaks in between." onClose={() => {takeAction({type:"changeStdState"})}} width="460px">
+        <Formmodal title="Set up sessions" subtitle="Split a stretch of your day into equal sessions with a break after each one. Activities show up in the session they start in." onClose={() => {takeAction({type:"changeStdState"})}} width="460px">
             <Sessionsetup></Sessionsetup>
         </Formmodal>}
         <div className="currentActivities">
