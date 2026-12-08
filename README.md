@@ -4,7 +4,7 @@
 Before you begin, make sure you have the following installed on your system
 1. Node.js (v16 or above)
 2. npm (comes with Node.js)
-3. <a href="https://www.pgadmin.org/">pgadmin4</a>
+3. <a href="https://docs.docker.com/get-docker/">Docker</a> (runs the local PostgreSQL database)
 
 ## ⚡ Getting Started
 #### 1. Clone the Repository
@@ -21,9 +21,12 @@ Install both server and client dependencies using the following command:
 ```
 npm install
 ```
-#### 4. Install pgadmin
-Download and install <a href="https://www.pgadmin.org/download/">pgadmin</a>, a powerful tool to manage your PostgreSQL database. 
-Execute the SQL commands provided in <a href="queries.sql">queries.sql</a>, to set up the required tables and schema.
+#### 4. Set up the database
+The schema is managed with <a href="https://www.prisma.io/docs/orm/prisma-migrate">Prisma Migrate</a>. Copy `.env.example` to `.env`, then start the stack:
+```
+docker compose -f docker-compose.dev.yml up --build
+```
+This starts PostgreSQL, applies every migration in `backend/prisma/migrations`, and then starts the backend and web app. See <a href="backend/prisma/README.md">backend/prisma/README.md</a> for how to change the schema.
 
 #### 5. Run the Application
 Start the server and client simultaneously using the following command:

@@ -1,4 +1,4 @@
-import {useReducer, useLayoutEffect, useEffect} from 'react';
+import {useReducer, useLayoutEffect} from 'react';
 import Header from './src/components/Header/Header';
 import Features from './src/components/Sidebar/Features';
 import featuresTabHook,{initialDarkMode, getSettings} from './src/components/Noncomponents';
@@ -456,11 +456,6 @@ export default function App() {
           ...state,
           stdsession : action.payload
         }
-      case "changeSessionCount":
-        return {
-          ...state,
-          sessionCount: false
-        }
       default:
         return state;
     };
@@ -506,8 +501,7 @@ export default function App() {
     initialComponentState: false,
     emailId: null,
     qsession: null,
-    stdsession: null,
-    sessionCount: true
+    stdsession: null
   });
 
   function clearSessionStorageDaily() {
@@ -563,6 +557,11 @@ export default function App() {
       response => response,
       async error => {
         const originalRequest = error.config;
+        // A failed refresh must not trigger another refresh: send the user to login instead.
+        if (originalRequest.url === '/refresh-token') {
+          navigate('/login');
+          return Promise.reject(error);
+        }
         if (
           error.response &&
           [401, 403].includes(error.response.status) &&
@@ -586,27 +585,6 @@ export default function App() {
     return () => apiUrl.interceptors.response.eject(responseInterceptor);
   }, []);
 
-  useEffect(() => {
-    const emailExists = new Promise((resolve, reject) => {
-      if (state.emailId !== null) {
-        resolve(state.emailId);
-      } else {
-        reject("Email not found");
-      }
-    })
-    emailExists.then((email) => {
-      if(state.sessionCount && email!=import.meta.env.VITE_NO_COUNT_EMAIL){
-        async function alterCount(){
-          await apiUrl.post("/increment-count/workspace_count")
-        }
-        alterCount();
-        takeAction({type:"changeSessionCount"});
-      }
-    }).catch((error) => {
-      // console.log(error);
-    });
-  })
-  
   return (
     <featuresTabHook.Provider value={{state, takeAction}}>
      {paths.includes(location.pathname) && <Header></Header>}

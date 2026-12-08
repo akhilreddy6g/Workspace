@@ -1,0 +1,120 @@
+// Source of truth for the database schema. Change it, then run
+// `npm run db:migrate -- --name <what_changed>` to create a migration in ./migrations.
+// Never edit the database by hand and never edit a migration that has been deployed.
+//
+// Check constraints, the trigger and its function can't be expressed here; they live
+// in the migration SQL (see migrations/0_init). Prisma leaves them alone when diffing.
+//
+// The app still queries through `pg`; no Prisma Client is generated.
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model current_day_activities {
+  activity_name        String   @unique @db.VarChar(40)
+  activity_description String?  @db.VarChar(500)
+  activity_priority    Int?
+  activity_start_time  DateTime @db.Time(6)
+  activity_end_time    DateTime @db.Time(6)
+  activity_uuid        String   @id(map: "pk_current_day_activities") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_type        String?  @default("c") @db.VarChar(1)
+  activity_status      Int?
+  user_email           String?  @db.VarChar(150)
+  activity_notes       String?  @db.VarChar(10000)
+  users                users?   @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model daily_activities {
+  activity_name        String   @db.VarChar(50)
+  activity_description String?  @db.VarChar(500)
+  activity_priority    Int?
+  activity_start_time  DateTime @db.Time(6)
+  activity_end_time    DateTime @db.Time(6)
+  activity_uuid        String   @id(map: "pk_activities") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_type        String?  @default("d") @db.VarChar(1)
+  activity_status      Int?
+  user_email           String   @db.VarChar(150)
+  activity_notes       String?  @db.VarChar(10000)
+  users                users    @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction, map: "activities_user_email_fkey")
+}
+
+model daily_activities_progress {
+  record_uuid    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_name  String   @db.VarChar(50)
+  activity_uuid  String   @db.VarChar(200)
+  date_completed DateTime @db.Date
+  user_email     String   @db.VarChar(150)
+  users          users    @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model global_activities {
+  record_uuid   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_name String @db.VarChar(50)
+  activity_uuid String @db.VarChar(200)
+  user_email    String @db.VarChar(150)
+  users         users  @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model missed_activities {
+  activity_name        String    @unique @db.VarChar(50)
+  activity_description String?   @db.VarChar(500)
+  activity_priority    Int?
+  activity_start_time  DateTime  @db.Time(6)
+  activity_end_time    DateTime  @db.Time(6)
+  activity_uuid        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_date        DateTime? @db.Date
+  user_email           String    @db.VarChar(150)
+  users                users     @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model upcoming_activities {
+  activity_name        String    @db.VarChar(50)
+  activity_description String?   @db.VarChar(500)
+  activity_priority    Int?
+  activity_start_time  DateTime  @db.Time(6)
+  activity_end_time    DateTime  @db.Time(6)
+  activity_uuid        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_date        DateTime? @db.Date
+  user_email           String    @db.VarChar(150)
+  users                users     @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model user_session {
+  record_uuid        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_email         String?   @db.VarChar(150)
+  session_start_time DateTime? @db.Time(6)
+  session_end_time   DateTime? @db.Time(6)
+  break_time         Int?
+  total_sessions     Int?
+  session_type       String?   @db.VarChar(1)
+  session_version    String?   @db.VarChar(1)
+  users              users?    @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model user_statistics {
+  record_id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_email           String   @db.VarChar(150)
+  date                 DateTime @db.Date
+  skipped_activities   Int
+  completed_activities Int
+  users                users    @relation(fields: [user_email], references: [user_email], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model users {
+  user_email                String                      @id @db.VarChar(150)
+  user_password             String                      @db.VarChar(1000)
+  current_day_activities    current_day_activities[]
+  daily_activities          daily_activities[]
+  daily_activities_progress daily_activities_progress[]
+  global_activities         global_activities[]
+  missed_activities         missed_activities[]
+  upcoming_activities       upcoming_activities[]
+  user_session              user_session[]
+  user_statistics           user_statistics[]
+}

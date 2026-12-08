@@ -104,13 +104,42 @@ jobs:
             ${{ steps.image.outputs.backend }}:main
             ${{ steps.image.outputs.backend }}:${{ github.sha }}
 
+  # Applies pending Prisma migrations to the production database before the new backend image goes live. If a migration fails, the deploy below does not run.
+  migrate:
+    needs: [changes, backend]
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: prisma-migrate-production
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Apply pending migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "Add DATABASE_URL to the production environment secrets."; exit 1; }
+          npx prisma migrate status || true
+          npx prisma migrate deploy
+
   deploy:
-    needs: [changes, web, backend]
+    needs: [changes, web, backend, migrate]
     if: |
       always() &&
       needs.changes.result == 'success' &&
       (needs.web.result == 'success' || needs.web.result == 'skipped') &&
       (needs.backend.result == 'success' || needs.backend.result == 'skipped') &&
+      (needs.migrate.result == 'success' || needs.migrate.result == 'skipped') &&
       (needs.changes.outputs.web == 'true' || needs.changes.outputs.backend == 'true')
     uses: ./.github/workflows/deploy-render.yml
     with:

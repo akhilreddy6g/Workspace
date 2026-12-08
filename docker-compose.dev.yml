@@ -1,6 +1,44 @@
 name: workspace-dev
 
 services:
+  # Local Postgres. Data survives restarts in the db-data volume;
+  # `docker compose -f docker-compose.dev.yml down -v` wipes it.
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: workspace
+    ports:
+      - "55432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d workspace"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Applies every migration in backend/prisma/migrations, then exits.
+  # The backend only starts after this succeeds.
+  migrate:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci --no-audit --no-fund && npx prisma migrate deploy"
+    environment: &local-db
+      DB_HOST_NAME: db
+      DB_PORT: 5432
+      DB_NAME: workspace
+      DB_UNAME: postgres
+      DB_PW: postgres
+      DB_SSL: "false"
+    volumes:
+      - ./backend:/app
+      - migrate-node-modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
   web:
     build:
       context: ./web
@@ -25,6 +63,7 @@ services:
     env_file:
       - .env
     environment:
+      <<: *local-db
       NODE_ENV: development
       PORT: 3000
     ports:
@@ -32,7 +71,12 @@ services:
     volumes:
       - ./backend:/app
       - backend-node-modules:/app/node_modules
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
+  db-data:
   web-node-modules:
   backend-node-modules:
+  migrate-node-modules:
